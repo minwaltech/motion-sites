@@ -9,6 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=DM+Serif+Display&family=Familjen+Grotesk:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="halbunn/frames/f000.jpg">
+<link rel="preload" as="image" href="halbunn/img/qahwa.webp" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" as="image" href="halbunn/img/decaf.webp" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" as="image" href="halbunn/img/nablus.webp" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" as="image" href="halbunn/img/sidamo.webp" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" as="image" href="halbunn/img/huila.webp" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" as="image" href="halbunn/img/yirgacheffe.webp" crossorigin="anonymous" fetchpriority="high">
 <style>
 :root{
   --linen:#EFE6D8; --linen-dim:#D8CBB8; --sand:#C9B49A; --caramel:#C08A55;
@@ -179,7 +185,7 @@ async function fetchFrames() {
   const worker = async () => {
     while (i < order.length) {
       const k = order[i++];
-      try { const r = await fetch(frameURL(k)); if (r.ok) { blobs[k] = await r.blob(); framesLoaded++; need(); } } catch (e) {}
+      try { const r = await fetch(frameURL(k), { priority: k <= INTRO_END * FPS + 2 ? 'high' : 'low' });   // intro first; the rest must not starve the bag images if (r.ok) { blobs[k] = await r.blob(); framesLoaded++; need(); } } catch (e) {}
     }
   };
   await Promise.all(Array.from({ length: 6 }, worker));

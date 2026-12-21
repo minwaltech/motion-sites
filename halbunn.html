@@ -185,7 +185,7 @@ async function fetchFrames() {
   const worker = async () => {
     while (i < order.length) {
       const k = order[i++];
-      try { const r = await fetch(frameURL(k), { priority: k <= INTRO_END * FPS + 2 ? 'high' : 'low' });   // intro first; the rest must not starve the bag images if (r.ok) { blobs[k] = await r.blob(); framesLoaded++; need(); } } catch (e) {}
+      try { const r = await fetch(frameURL(k), { priority: k <= INTRO_END * FPS + 2 ? 'high' : 'low' }); if (r.ok) { blobs[k] = await r.blob(); framesLoaded++; need(); } } catch (e) {}
     }
   };
   await Promise.all(Array.from({ length: 6 }, worker));

@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hal &amp; Bunn — coffee roasted in Nablus</title>
+<meta name="description" content="Small-batch coffee roasted every week in Nablus. Six roasts, from cardamom Qahwa Arabiya to a slow Night Decaf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=DM+Serif+Display&family=Familjen+Grotesk:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="halbunn/frames/f000.jpg">
+<style>
+:root{
+  --linen:#EFE6D8; --linen-dim:#D8CBB8; --sand:#C9B49A; --caramel:#C08A55;
+  --ember:#9A4A2A; --ink:#2A1C14; --head:#3A2418;
+  --u:min(calc(100vw / 1440), calc(100vh / 668));
+  --n:min(calc(100vw / 1440), 1.25px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--linen);color:var(--ink);font-family:'Familjen Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html.lock{overflow:hidden}
+html{scroll-behavior:auto;overscroll-behavior:none}
+body{overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;left:0;top:0;width:100%;height:calc(150*var(--n));z-index:20;pointer-events:none}
+.nav>*{pointer-events:auto}
+.nav.off>*{pointer-events:none}
+.logo{position:absolute;left:50%;top:calc(20*var(--n));transform:translateX(-50%);text-align:center;font-family:'DM Serif Display',Georgia,serif;font-size:calc(34*var(--n));line-height:1;letter-spacing:-.005em;white-space:nowrap}
+.logo small{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:calc(14*var(--n));letter-spacing:0;margin-top:calc(6*var(--n));opacity:.7;line-height:1.2}
+.links{position:absolute;left:50%;top:calc(97*var(--n));transform:translateX(-50%);display:flex;gap:calc(33*var(--n));font-weight:600;font-size:calc(18.5*var(--n));white-space:nowrap;list-style:none}
+.links a{position:relative;display:block;padding:2px 0}
+.links a[aria-current]::after{content:"";position:absolute;left:calc(-8*var(--n));right:calc(-8*var(--n));bottom:calc(-7*var(--n));height:calc(2.6*var(--n));background:currentColor;border-radius:2px}
+.tools{position:absolute;right:calc(58*var(--n));top:calc(40*var(--n));display:flex;align-items:center;gap:calc(34*var(--n))}
+.tools svg{width:calc(28*var(--n));height:calc(28*var(--n));display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.tools .ic{position:relative;display:grid;place-items:center;min-width:24px;min-height:24px}
+.tools .ic b{position:absolute;right:-6px;top:-5px;min-width:17px;height:17px;border-radius:9px;background:var(--ember);color:var(--linen);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.pill{display:inline-flex;align-items:center;height:calc(41*var(--n));padding:0 calc(30*var(--n));border:calc(1.6*var(--n)) solid currentColor;border-radius:999px;font-weight:600;font-size:calc(18.5*var(--n))}
+
+/* ---------- splash ---------- */
+#splash{position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none;background:#1C130E}
+
+/* ---------- film ---------- */
+.film{position:relative;height:500vh}
+.film-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--linen)}
+#filmCanvas,#ribCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#filmCanvas{transform-origin:50% 50%}
+#ribCanvas{pointer-events:none;opacity:0}
+#streamCanvas{position:fixed;left:0;top:0;width:100%;z-index:21;pointer-events:none}
+.headline{position:absolute;left:calc(50% + 230*var(--u));top:calc(50% - 176*var(--u));color:var(--head)}
+.headline h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:calc(100*var(--u));line-height:.9;letter-spacing:-.01em}
+.headline h1 span{display:block}
+.spec{font-weight:500;font-size:calc(28*var(--u));letter-spacing:.04em;word-spacing:.28em;margin:calc(30*var(--u)) 0 0 calc(3*var(--u))}
+.spec+.spec{margin-top:calc(8*var(--u));font-size:calc(19*var(--u));letter-spacing:.02em;word-spacing:0;opacity:.75;max-width:calc(330*var(--u))}
+.outline{position:absolute;left:3.1%;top:36.7%;font-weight:500;font-size:calc(236*var(--u));line-height:.75;color:transparent;-webkit-text-stroke:calc(1.3*var(--u)) rgba(154,74,42,.62);transform-origin:30% 50%;opacity:0;pointer-events:none;letter-spacing:-.01em}
+
+/* ---------- ring ---------- */
+.ringwrap{position:relative;height:200vh;margin-top:-200vh;z-index:2;pointer-events:none}
+.ring{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;background:var(--linen-dim);clip-path:circle(0px at 50% 50%);pointer-events:auto;--r:1px;--ox:0px;--oy:0px}
+#ringCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#ringCanvas:active{cursor:grabbing}
+.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.arcs text{font-weight:700;fill:var(--ink)}
+.pager{position:absolute;left:50%;top:calc(var(--oy) + 690*var(--r));transform:translate(-50%,-50%);display:flex;gap:calc(6*var(--r));opacity:0}
+.pager button{width:max(24px,calc(24*var(--r)));height:max(24px,calc(24*var(--r)));display:grid;place-items:center}
+.pager i{display:block;width:calc(10*var(--r));height:calc(10*var(--r));min-width:8px;min-height:8px;border:1.5px solid var(--ink);border-radius:50%;transition:all .35s cubic-bezier(.16,1,.3,1)}
+.pager [aria-current] i{width:calc(22*var(--r));height:calc(22*var(--r));border-color:var(--ember);box-shadow:inset 0 0 0 calc(4*var(--r)) var(--linen),inset 0 0 0 calc(11*var(--r)) var(--ember)}
+.cta{position:absolute;left:calc(1113*var(--r) + var(--ox));top:calc(637*var(--r) + var(--oy));width:calc(277*var(--r));height:calc(61*var(--r));min-height:44px;border:calc(1.6*var(--r)) solid var(--ember);border-radius:999px;display:grid;place-items:center;font-weight:600;font-size:max(13px,calc(24*var(--r)));color:color-mix(in srgb,var(--ember),var(--linen) calc(var(--fill,0)*100%));overflow:hidden;isolation:isolate;opacity:0;transition:box-shadow .3s;white-space:nowrap;--fill:0}
+.cta::before{content:"";position:absolute;inset:0;background:var(--ember);opacity:var(--fill);z-index:-1}
+.cta:hover{box-shadow:0 0 0 calc(5*var(--r)) rgba(192,138,85,.3)}
+.ring-hint{position:absolute;left:calc(96*var(--r) + var(--ox));top:calc(var(--oy) + 628*var(--r));font-size:max(11px,calc(15*var(--r)));letter-spacing:.08em;text-transform:uppercase;font-weight:600;opacity:0;line-height:1.5}
+.ring-hint b{display:block;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:max(20px,calc(34*var(--r)));letter-spacing:0;text-transform:none}
+
+@media (max-width:819px),(orientation:portrait) and (max-width:1024px){
+  :root{--n:min(calc(100vw / 600), 1px)}
+  .logo{left:calc(40*var(--n));transform:none;text-align:left;font-size:max(20px,calc(32*var(--n)));top:calc(22*var(--n))}
+  .logo small{font-size:max(10px,calc(13*var(--n)))}
+  .links{top:calc(96*var(--n));gap:calc(22*var(--n));font-size:max(12px,calc(18*var(--n)))}
+  .tools{right:calc(30*var(--n));top:calc(30*var(--n));gap:calc(22*var(--n))}
+  .tools svg{width:max(20px,calc(26*var(--n)));height:max(20px,calc(26*var(--n)))}
+  .pill{font-size:max(12px,calc(18*var(--n)));height:max(30px,calc(41*var(--n)))}
+  .film-stage{--u:calc(100vw / 820)}
+  .headline{left:6%;top:max(112px,13vh)}
+  .headline h1{font-size:calc(118*var(--u))}
+  .spec{font-size:max(12px,calc(34*var(--u)))}
+  .spec+.spec{font-size:max(11px,calc(24*var(--u)));max-width:70vw}
+  .outline{left:4%;top:24%;font-size:calc(250*var(--u))}
+  .cta{left:50%;transform:translateX(-50%);top:calc(var(--oy) + 745*var(--r));width:max(200px,calc(300*var(--r)));height:max(48px,calc(70*var(--r)))}
+  .ring-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Hal and Bunn, home">HAL &amp; BUNN<small lang="ar">هيل وبُن · نابلس</small></a>
+  <ul class="links">
+    <li><a href="#top" aria-current="page">Shop</a></li>
+    <li><a href="#ring">Roasts</a></li>
+    <li><a href="#">Brew</a></li>
+    <li><a href="#">Wholesale</a></li>
+    <li><a href="#">Visit</a></li>
+  </ul>
+  <div class="tools">
+    <a class="ic" href="#" aria-label="Search"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+    <a class="ic" href="#" aria-label="Cart, 2 bags"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b>2</b></a>
+    <a class="pill" href="#">Sign in</a>
+  </div>
+</header>
+<canvas id="streamCanvas" aria-hidden="true"></canvas>
+<canvas id="splash" aria-hidden="true"></canvas>
+
+<main id="top">
+  <section class="film" id="film" aria-label="Espresso pour">
+    <div class="film-stage">
+      <canvas id="filmCanvas" role="img" aria-label="Espresso pouring into a glass cup and swirling into a crema spiral"></canvas>
+      <div class="outline" aria-hidden="true">CREMA</div>
+      <div class="headline">
+        <h1><span>Poured</span><span>slow.</span></h1>
+        <p class="spec">94°C · 9 BAR · 27 SEC</p>
+        <p class="spec">Roasted every Thursday in Nablus, ground the morning it ships.</p>
+      </div>
+      <canvas id="ribCanvas" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <div class="ringwrap">
+    <section class="ring" id="ring" aria-label="Our six roasts">
+      <canvas id="ringCanvas" aria-label="Coffee bags on a ring. Drag, or use the dots, to change roast."></canvas>
+      <svg class="arcs" aria-hidden="true">
+        <defs><path id="arcL"/><path id="arcR"/><path id="arcL2"/><path id="arcR2"/></defs>
+        <g id="arcText"><text><textPath href="#arcL" id="tL1"></textPath></text><text><textPath href="#arcL2" id="tL2"></textPath></text>
+        <text><textPath href="#arcR" id="tR1"></textPath></text><text><textPath href="#arcR2" id="tR2"></textPath></text></g>
+      </svg>
+      <p class="ring-hint" id="hint"><b id="roastName">Nablus Espresso</b><span id="roastMeta">Dark roast · 250 g · ₪48</span></p>
+      <div class="pager" id="pager" role="group" aria-label="Choose a roast"></div>
+      <a class="cta" href="#" id="cta">Add to cart</a>
+      <p class="sr" aria-live="polite" id="live"></p>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import * as THREE from './vendor/three.module.js';
+
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const smooth = x => x * x * (3 - 2 * x);
+const lerp = (a, b, t) => a + (b - a) * t;
+const eout = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const knots = (t, K) => {
+  if (t <= K[0][0]) return K[0][1];
+  for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const [a, va] = K[i - 1], [b, vb] = K[i]; return lerp(va, vb, (t - a) / (b - a)); }
+  return K[K.length - 1][1];
+};
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SMALLQ = matchMedia('(max-width:819px), (orientation:portrait) and (max-width:1024px)');
+const html = document.documentElement;
+let W = innerWidth, H = innerHeight;
+const DPR = () => Math.min(devicePixelRatio || 1, 2);
+
+/* ================= film frames ================= */
+const FPS = 24, NF = 121, INTRO_END = 0.9;
+// scroll progress p (0..1 over the first 300vh) → film seconds; first value is replaced by the intro's time
+const FILM_K = [[0, INTRO_END], [.42, 2.5], [.72, 3.75], [1, 5.0]];
+const blobs = new Array(NF), bitmaps = new Map(), pending = new Set();
+let framesLoaded = 0;
+const frameURL = k => `halbunn/frames/f${String(k).padStart(3, '0')}.jpg`;
+async function fetchFrames() {
+  const order = [...Array(NF).keys()];
+  let i = 0;
+  const worker = async () => {
+    while (i < order.length) {
+      const k = order[i++];
+      try { const r = await fetch(frameURL(k)); if (r.ok) { blobs[k] = await r.blob(); framesLoaded++; need(); } } catch (e) {}
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, worker));
+}
+function want(k) {
+  if (k < 0 || k >= NF) return null;
+  if (bitmaps.has(k)) { const b = bitmaps.get(k); bitmaps.delete(k); bitmaps.set(k, b); return b; }
+  if (blobs[k] && !pending.has(k)) {
+    pending.add(k);
+    createImageBitmap(blobs[k]).then(b => {
+      pending.delete(k); bitmaps.set(k, b);
+      while (bitmaps.size > 18) { const [ok] = bitmaps.keys(); const ob = bitmaps.get(ok); bitmaps.delete(ok); ob.close && ob.close(); }
+      need();
+    }, () => pending.delete(k));
+  }
+  return null;
+}
+function nearest(k) {
+  const b = want(k); if (b) return [k, b];
+  for (let d = 1; d < NF; d++) for (const j of [k - d, k + d]) if (bitmaps.has(j)) return [j, bitmaps.get(j)];
+  return null;
+}
+
+/* ================= film renderer (WebGL chroma key) ================= */
+const fc = $('#filmCanvas');
+const gl = fc.getContext('webgl', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
+let LIN = [239 / 255, 230 / 255, 216 / 255], bgSampled = false;
+// take the page colour from the film's own backdrop so the frame edge never shows
+function sampleBackdrop(bmp) {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 36; const x = c.getContext('2d'); x.drawImage(bmp, 0, 0, 64, 36);
+  const d = x.getImageData(0, 0, 64, 36).data; let r = 0, g = 0, b = 0, n = 0;
+  for (const [px, py] of [[3, 14], [60, 14], [3, 20], [60, 20], [3, 30], [50, 30], [12, 32]]) { const i = (py * 64 + px) * 4; r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+  LIN = [r / n / 255, g / n / 255, b / n / 255];
+  const css = 'rgb(' + LIN.map(v => Math.round(v * 255)).join() + ')';
+  document.documentElement.style.setProperty('--linen', css);
+  if (typeof stageBg !== 'undefined') stageBg[1].setStyle(css);   // the ring warms up to the same colour
+  bgSampled = true;
+}
+let prog, uRect, uBg, uBand, tex, texIndex = -1, texW = 1280, texH = 720;
+function initFilmGL() {
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, `attribute vec2 p;uniform vec4 r;varying vec2 v;
+    void main(){v=r.xy+vec2(p.x*.5+.5,.5-p.y*.5)*r.zw;gl_Position=vec4(p,0.,1.);}`));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `precision mediump float;uniform sampler2D tex;uniform vec3 bg;uniform float band;varying vec2 v;
+    float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
+    void main(){
+      vec3 c=texture2D(tex,v).rgb;
+      float a=1.;
+      // past the frame edge the backdrop melts into the page colour instead of ending in a seam
+      float out_=max(max(-v.x,v.x-1.),max(-v.y,v.y-1.));
+      c=mix(c,bg,smoothstep(-.04,.1,out_));
+      // band pass: only what is clearly darker than the backdrop (the falling coffee) crosses the nav
+      if(band>.5)a=1.-smoothstep(.62,.86,lum(c)/max(lum(bg),.05));
+      gl_FragColor=vec4(c*a,a);
+    }`));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  uRect = gl.getUniformLocation(prog, 'r'); uBg = gl.getUniformLocation(prog, 'bg'); uBand = gl.getUniformLocation(prog, 'band');
+  tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+}
+const sc2 = $('#streamCanvas'), sctx = sc2.getContext('2d');
+const nav = $('#nav');
+let bandCss = 160, streamShown = 0;
+function sizeFilm() {
+  const d = DPR();
+  fc.width = Math.round(W * d); fc.height = Math.round(H * d);
+  bandCss = nav.offsetHeight + 6;
+  sc2.style.height = bandCss + 'px'; sc2.width = Math.round(W * d); sc2.height = Math.round(bandCss * d);
+  gl.viewport(0, 0, fc.width, fc.height);
+  texIndex = -2;
+}
+// where the frame centre sits across the screen: left of centre on wide screens (room for the headline),
+// sliding to the middle once the crema spiral fills the frame
+function coverRect(ft) {
+  const portrait = W < H * .9;
+  if (portrait) {
+    // tall screens: frame wider than the screen but not cropped to its height; outside the frame is keyed away
+    const fw = W * lerp(1.9, 2.9, smooth(seg(ft, 2.5, 4.6))), fx = W / fw, fy = H / (texH * fw / texW);
+    return [.5 - .5 * fx, .5 - .54 * fy, fx, fy];
+  }
+  const s = Math.max(W / texW, H / texH), fx = W / (texW * s), fy = H / (texH * s);
+  const cxv = lerp(.38, .5, smooth(seg(ft, 2.5, 3.75)));
+  const ox = clamp(.5 - cxv * fx, -.05, 1.05 - fx);   // never let more than a sliver of the edge show
+  return [ox, (1 - fy) * .5, fx, fy];
+}
+let lastDrawn = -1, lastStreamA = -1, lastRect = '';
+function drawFilm(ft, streamA) {
+  const want_ = clamp(Math.round(ft * FPS), 0, NF - 1);
+  for (let d = 1; d <= 3; d++) { want(want_ + d); want(want_ - d); }
+  const nb = nearest(want_);
+  if (!nb) { gl.clearColor(...LIN, 1); gl.clear(gl.COLOR_BUFFER_BIT); return; }
+  const [k, bmp] = nb;
+  const rect = coverRect(ft), rk = rect.map(n => n.toFixed(4)).join();
+  if (k === lastDrawn && Math.abs(streamA - lastStreamA) < .01 && texIndex === k && rk === lastRect) return;
+  lastRect = rk;
+  if (texIndex !== k) {
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, bmp);
+    texW = bmp.width; texH = bmp.height; texIndex = k;
+    if (!bgSampled) sampleBackdrop(bmp);
+  }
+  gl.uniform4fv(uRect, rect); gl.uniform3fv(uBg, LIN);
+  // pass 1: transparent, copy the top band onto the layer above the nav
+  if (streamA > .001) {
+    gl.uniform1f(uBand, 1); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    sctx.clearRect(0, 0, sc2.width, sc2.height);
+    sctx.globalAlpha = streamA;
+    sctx.drawImage(fc, 0, 0, sc2.width, sc2.height, 0, 0, sc2.width, sc2.height);
+    streamShown = 1;
+  } else if (streamShown) { sctx.clearRect(0, 0, sc2.width, sc2.height); streamShown = 0; }
+  // pass 2: over linen, what the page shows
+  gl.uniform1f(uBand, 0); gl.clearColor(...LIN, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  lastDrawn = k; lastStreamA = streamA;
+}
+
+/* ================= splash ================= */
+const sp = $('#splash'), spx = sp.getContext('2d');
+const crema = new Image(); crema.src = 'halbunn/img/crema.jpg';
+let splashOn = !RM && scrollY <= 20, splashT0 = 0, handed = false;
+let rs = 7; const rnd = () => (rs = rs * 16807 % 2147483647) / 2147483647;
+const TAIL = Array.from({ length: 12 }, () => ({ u: rnd() * 1.4, v: .3 + rnd() * .7, s: .05 + rnd() * .08, j: rnd() - .5 }));
+const RDROPS = Array.from({ length: 34 }, () => ({ a: rnd() * Math.PI * 2, v: .25 + rnd() * .6, s: .06 + rnd() * .12, d: rnd() * .25 }));
+const RK = [[1.16, .157], [1.24, .383], [1.32, .436], [1.40, .523], [1.48, .575], [1.56, .784], [1.64, .871], [1.80, 1.08], [2.05, 1.40]];
+const LAYERS = [[1, 0, '#6E3B18'], [.86, -.03, '#A8622C'], [.5, -.1, '#D49455'], [.14, -.24, 'rgba(255,236,206,.92)']];
+function bandPoly(x, pts, scale, shift, closed) {
+  // pts: [{x,y,nx,ny,w}] ; draws one offset band as a polygon
+  const L = pts.map(p => [p.x + p.nx * (p.w / 2 * scale + shift * p.w), p.y + p.ny * (p.w / 2 * scale + shift * p.w)]);
+  const R = pts.map(p => [p.x + p.nx * (-p.w / 2 * scale + shift * p.w), p.y + p.ny * (-p.w / 2 * scale + shift * p.w)]);
+  if (closed) {
+    x.moveTo(...L[0]); for (const q of L) x.lineTo(...q); x.closePath();
+    x.moveTo(...R[R.length - 1]); for (let i = R.length - 1; i >= 0; i--) x.lineTo(...R[i]); x.closePath();
+  } else {
+    x.moveTo(...L[0]); for (const q of L) x.lineTo(...q); for (let i = R.length - 1; i >= 0; i--) x.lineTo(...R[i]); x.closePath();
+  }
+}
+function normals(pts, closed) {
+  const n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const a = pts[closed ? (i - 1 + n) % n : Math.max(0, i - 1)], b = pts[closed ? (i + 1) % n : Math.min(n - 1, i + 1)];
+    let tx = b.x - a.x, ty = b.y - a.y; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+    pts[i].nx = -ty; pts[i].ny = tx;
+  }
+}
+function glossy(x, pts, closed, maxW) {
+  normals(pts, closed);
+  LAYERS.forEach(([scale, shift, col], i) => {
+    x.beginPath(); bandPoly(x, pts, scale, shift, closed);
+    x.fillStyle = col;
+    if (i === 0) { x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = .35 * maxW; } else x.shadowBlur = 0;
+    x.fill(closed ? 'evenodd' : 'nonzero');
+  });
+  x.shadowBlur = 0;
+}
+function blob(x, px, py, s, ang) {
+  x.save(); x.translate(px, py); x.rotate(ang);
+  x.fillStyle = '#A8622C'; x.beginPath(); x.ellipse(0, 0, 1.35 * s, s, 0, 0, Math.PI * 2); x.fill();
+  x.fillStyle = 'rgba(255,236,206,.85)'; x.beginPath(); x.arc(-.3 * s, -.32 * s, .28 * s, 0, Math.PI * 2); x.fill();
+  x.restore();
+}
+function drawSplash(t) {
+  const d = DPR(); if (sp.width !== Math.round(W * d)) { sp.width = Math.round(W * d); sp.height = Math.round(H * d); }
+  const x = spx, Wd = sp.width, Hd = sp.height;
+  sp.style.background = 'transparent';
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none';
+  x.clearRect(0, 0, Wd, Hd);
+  const cx = Wd / 2, cy = Hd / 2, diag = Math.hypot(Wd, Hd) / 2, mn = Math.min(Wd, Hd);
+  const Rd = Math.min(Math.max(Wd * .06, mn * .09), mn * .11);
+  const R = t < 1.16 ? 1.5 * Rd : Math.max(1.5 * Rd, knots(t, RK) * diag);
+  const ringW = t < 1.16 ? 0 : lerp(.5 * Rd, diag * lerp(.12, .19, seg(t, 1.24, 1.9)), seg(t, 1.16, 1.24));
+  const S = R / (1.5 * Rd);
+
+  // dark screen, opened by the ring
+  const bgA = 1 - smooth(seg(t, 1.22, 1.55));
+  x.fillStyle = '#1C130E'; x.fillRect(0, 0, Wd, Hd);
+  const vg = x.createRadialGradient(cx, cy, .3 * diag, cx, cy, diag); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.35)');
+  x.fillStyle = vg; x.fillRect(0, 0, Wd, Hd);
+  x.globalCompositeOperation = 'destination-out';
+  if (t >= 1.16) { x.fillStyle = '#000'; x.beginPath(); x.arc(cx, cy, Math.max(0, R - ringW * .3), 0, Math.PI * 2); x.fill(); }
+  if (bgA < 1) { x.fillStyle = `rgba(0,0,0,${1 - bgA})`; x.fillRect(0, 0, Wd, Hd); }
+  x.globalCompositeOperation = 'source-over';
+
+  // the drop: crema seen from above
+  const dA = smooth(seg(t, 0, .25)) * (1 - smooth(seg(t, 1.16, 1.26)));
+  if (dA > 0) {
+    x.save(); x.globalAlpha = dA;
+    if (t < .25) x.filter = `blur(${(1 - t / .25) * 10 * d}px)`;
+    x.beginPath(); x.arc(cx, cy, Rd, 0, Math.PI * 2); x.clip();
+    x.fillStyle = '#B5733A'; x.fillRect(cx - Rd, cy - Rd, 2 * Rd, 2 * Rd);
+    if (crema.complete && crema.naturalWidth) { x.globalAlpha = dA * .85; x.save(); x.translate(cx, cy); x.rotate(t * .9); x.drawImage(crema, -Rd * 1.15, -Rd * 1.15, Rd * 2.3, Rd * 2.3); x.restore(); x.globalAlpha = dA; }
+    const sg = x.createRadialGradient(cx - .3 * Rd, cy - .35 * Rd, .1 * Rd, cx, cy, Rd);
+    sg.addColorStop(0, 'rgba(255,205,140,.25)'); sg.addColorStop(.75, 'rgba(214,138,62,.25)'); sg.addColorStop(1, 'rgba(110,55,20,.75)');
+    x.fillStyle = sg; x.fillRect(cx - Rd, cy - Rd, 2 * Rd, 2 * Rd);
+    x.restore(); x.filter = 'none';
+    x.save(); x.globalAlpha = dA * .8; x.strokeStyle = 'rgba(255,226,180,.7)'; x.lineWidth = Math.max(1, .04 * Rd);
+    x.beginPath(); x.arc(cx, cy, Rd * .97, .95 * Math.PI, 1.6 * Math.PI); x.stroke(); x.restore();
+  }
+
+  // the stream: spiral band that winds top → left → bottom → right
+  const PHI0 = -Math.PI / 2 - .7, UEND = 3.05 * Math.PI + .4, U_START = -2.6;
+  const spR = u => Rd * (1.45 + 3.4 * Math.exp(-u / 1.5)) * S;
+  const thick = 1 + .55 * seg(t, 1.0, 1.2);
+  const spW = u => Rd * (.16 + .4 * smooth(clamp((u - .8 * Math.PI - .4) / (1.6 * Math.PI)))) * thick * Math.pow(S, .55);
+  let head = t < .42 ? U_START : t < .52 ? lerp(U_START, 0, seg(t, .42, .52)) : UEND * Math.pow(seg(t, .52, 1.18), 1.1);
+  const tailMoving = t > .95;
+  const tailU = lerp(U_START, 1.1 * Math.PI + .4, smooth(seg(t, .95, 1.35)));
+  const sA = 1 - smooth(seg(t, 1.24, 1.5));
+  if (sA > 0 && head > tailU + .02) {
+    const pts = []; const n = Math.max(10, Math.ceil((head - tailU) / .03));
+    let maxW = 0;
+    for (let i = 0; i <= n; i++) {
+      const u = lerp(tailU, head, i / n), ph = PHI0 - u, r = spR(u);
+      let w = spW(u);
+      let tp = (.75 + .25 * smooth(clamp((head - u) / .25)));
+      if (tailMoving) tp *= smooth(clamp((u - tailU) / .5));
+      w *= Math.max(.35, tp); maxW = Math.max(maxW, w);
+      pts.push({ x: cx + Math.cos(ph) * r, y: cy + Math.sin(ph) * r, w });
+    }
+    x.save(); x.globalAlpha = sA; glossy(x, pts, false, maxW);
+    const hp = pts[pts.length - 1]; x.fillStyle = '#A8622C'; x.beginPath(); x.arc(hp.x, hp.y, hp.w * .55, 0, Math.PI * 2); x.fill();
+    x.restore();
+  }
+  // tail drops let go
+  const k1 = seg(t, .95, 1.5);
+  if (k1 > 0 && k1 < 1) for (const q of TAIL) {
+    const ph = PHI0 - q.u + .3 * q.j, r = spR(q.u) + Rd * q.v * 2.5 * k1;
+    blob(x, cx + Math.cos(ph) * r, cy + Math.sin(ph) * r + 1.6 * Rd * k1 * k1, Rd * q.s * (1 - .6 * k1), ph);
+  }
+  // the ring
+  if (t >= 1.12) {
+    const rA = seg(t, 1.12, 1.16), pts = [], base = Math.max(.5 * Rd, ringW);
+    for (let i = 0; i < 140; i++) {
+      const ph = i / 140 * Math.PI * 2;
+      const r = R * (1 + .05 * Math.sin(3 * ph + 5 * t) + .025 * Math.sin(5 * ph - 3.2 * t));
+      pts.push({ x: cx + Math.cos(ph) * r, y: cy + Math.sin(ph) * r, w: base * (1 + .22 * Math.sin(2 * ph + 1.3 + 2 * t)) });
+    }
+    x.save(); x.globalAlpha = rA; glossy(x, pts, true, base * 1.22); x.restore();
+    for (const q of RDROPS) {
+      const k = clamp((t - 1.2 - .5 * q.d) / .7); if (k <= 0 || k >= 1) continue;
+      const r = R + ringW / 2 + diag * q.v * k * .6;
+      blob(x, cx + Math.cos(q.a) * r, cy + Math.sin(q.a) * r, Rd * q.s * (1 - .5 * k) * Math.pow(S, .3), q.a);
+    }
+  }
+}
+
+/* ================= spokes (3D text tags out of the vortex) ================= */
+const ribC = $('#ribCanvas');
+const ribR = new THREE.WebGLRenderer({ canvas: ribC, alpha: true, antialias: true });
+ribR.outputColorSpace = THREE.SRGBColorSpace;
+const ribScene = new THREE.Scene();
+const ribCam = new THREE.PerspectiveCamera(34, 1, 1, 20000);
+const RIB_DEF = [
+  ['HAND-ROASTED IN NABLUS', 17.7, 113, 226, -400, 42],
+  ['SINGLE ORIGIN', 4.0, 239, 370, -350, 36],
+  ['CARDAMOM ON REQUEST', -170.4, 198, 351, -380, 40],
+  ['ROASTED THIS WEEK', -27.0, 171, 346, -360, 40],
+  [null, 154, 199, 370, -250, 9], [null, -10, 60, 120, -250, 8], [null, 75, 70, 150, -250, 7],
+];
+const ribs = [];
+function buildRibs() {
+  for (const [txt, a, rf, rn, dn, w] of RIB_DEF) {
+    const len = Math.hypot(rn - rf, dn), Wc = 2048, Hc = Math.max(24, Math.round(2048 * w / len));
+    const c = document.createElement('canvas'); c.width = Wc; c.height = Hc; const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, Wc, 0);
+    g.addColorStop(0, 'rgba(58,36,24,0)'); g.addColorStop(.03, 'rgba(58,36,24,.96)'); g.addColorStop(.97, 'rgba(50,31,21,.96)'); g.addColorStop(1, 'rgba(50,31,21,0)');
+    x.fillStyle = g; x.fillRect(0, 0, Wc, Hc);
+    x.fillStyle = 'rgba(255,240,220,.10)'; x.fillRect(0, 0, Wc, Math.max(2, .04 * Hc));
+    if (txt) {
+      const fs = Math.round(.72 * Hc);
+      x.font = `800 ${fs}px "Big Shoulders Display", Impact, sans-serif`;
+      x.letterSpacing = Math.round(.03 * Hc) + 'px';
+      const tw = x.measureText(txt).width, sx = Math.min(1, Wc * .9 / tw);
+      x.save(); x.translate(Wc / 2, .54 * Hc); x.scale(sx, 1);
+      x.fillStyle = '#EEDFCB'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 0, 0); x.restore();
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 1, 0, 0, 1, 1, 1, 0]), 2));
+    geo.setIndex([0, 1, 2, 1, 3, 2]);
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+    m.frustumCulled = false; ribScene.add(m);
+    ribs.push({ m, t, a, rf, rn, dn, w });
+  }
+}
+const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vD = new THREE.Vector3(), vN = new THREE.Vector3(), vW = new THREE.Vector3(), pr = new THREE.Vector3();
+const proj = v => (pr.copy(v).project(ribCam), [pr.x, pr.y]);
+function drawRibs(tt) {
+  const op = smooth(seg(tt, .78, .82)) * (1 - smooth(seg(tt, 1.0, 1.1)));
+  ribC.style.opacity = op;
+  if (op <= 0 || !ribs.length) return;
+  const portrait = W < H * .9, SQ = portrait ? .62 : 1;
+  ribCam.fov = portrait ? 50 : 34; ribCam.aspect = W / H; ribCam.updateProjectionMatrix();
+  const Z = tt < .9 ? lerp(2600, 1150, eout(seg(tt, .78, .9))) : tt < 1 ? lerp(1150, 700, seg(tt, .9, 1)) : lerp(700, 380, seg(tt, 1, 1.12));
+  const spin = (tt - .9) * 2.2;
+  for (const r of ribs) {
+    const al = r.a * Math.PI / 180 + spin;
+    vA.set(Math.cos(al) * SQ * r.rf, Math.sin(al) * r.rf, -Z);
+    vB.set(Math.cos(al) * SQ * r.rn, Math.sin(al) * r.rn, -(Z + r.dn));
+    vD.subVectors(vB, vA).normalize();
+    vN.addVectors(vA, vB).multiplyScalar(-.5).normalize();
+    vW.crossVectors(vD, vN).normalize().multiplyScalar(r.w / 2);
+    const P = r.m.geometry.attributes.position.array;
+    const s = [vA.clone().add(vW), vA.clone().sub(vW), vB.clone().add(vW), vB.clone().sub(vW)];
+    s.forEach((v, i) => { P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z; });
+    r.m.geometry.attributes.position.needsUpdate = true;
+    // keep the text reading left-to-right and upright
+    const [ax] = proj(vA), [bx] = proj(vB), [, upY] = proj(s[0]), [, dnY] = proj(s[1]);
+    r.t.repeat.x = bx < ax ? -1 : 1; r.t.offset.x = bx < ax ? 1 : 0;
+    r.t.repeat.y = upY < dnY ? -1 : 1; r.t.offset.y = upY < dnY ? 1 : 0;
+  }
+  ribR.render(ribScene, ribCam);
+}
+
+/* ================= ring carousel ================= */
+const PRODUCTS = [
+  { id: 'qahwa', name: 'Qahwa Arabiya', notes: 'Cardamom / Saffron', meta: 'Light roast · 250 g · ₪52' },
+  { id: 'decaf', name: 'Night Decaf', notes: 'Cocoa / Date', meta: 'Swiss water · 250 g · ₪50' },
+  { id: 'nablus', name: 'Nablus Espresso', notes: 'Cocoa / Cardamom', meta: 'Dark roast · 250 g · ₪48' },
+  { id: 'sidamo', name: 'Sidamo', notes: 'Peach / Honey', meta: 'Medium roast · 250 g · ₪54' },
+  { id: 'huila', name: 'Huila', notes: 'Caramel / Toffee', meta: 'Medium roast · 250 g · ₪50' },
+  { id: 'yirgacheffe', name: 'Yirgacheffe', notes: 'Bergamot / Jasmine', meta: 'Light roast · 250 g · ₪56' },
+];
+const N = PRODUCTS.length;
+const ring = $('#ring'), rc = $('#ringCanvas');
+const rr = new THREE.WebGLRenderer({ canvas: rc, alpha: true, antialias: true });
+rr.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(24, 1, 10, 20000);
+const group = new THREE.Group(); scene.add(group);
+const BASE = -266, BAG_H = 470;
+const loader = new THREE.TextureLoader();
+const shadowTex = (() => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d');
+  const g = x.createRadialGradient(128, 32, 4, 128, 32, 128); g.addColorStop(0, 'rgba(42,28,20,.55)'); g.addColorStop(1, 'rgba(42,28,20,0)');
+  x.setTransform(1, 0, 0, .25, 0, 24); x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const bags = PRODUCTS.map((p, i) => {
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .02, toneMapped: false, depthWrite: true });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(BAG_H * .709, BAG_H), mat);
+  loader.load(`halbunn/img/${p.id}.webp`, t => {
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mat.map = t; mat.needsUpdate = true;
+    mesh.geometry.dispose(); mesh.geometry = new THREE.PlaneGeometry(BAG_H * t.image.width / t.image.height, BAG_H); need();
+  });
+  const holder = new THREE.Group(); holder.add(mesh); mesh.position.y = BAG_H / 2;
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(440, 70), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, toneMapped: false }));
+  sh.position.set(0, 4, -6); holder.add(sh);
+  group.add(holder);
+  return { holder, mesh, mat, sh };
+});
+// glowing orbit line
+const linePts = [[-1000, 72, -600], [-720, 64, -320], [-440, 42, -100], [-235, 56, 10]].map(a => new THREE.Vector3(...a));
+{
+  const e = new THREE.Euler(.98, 0, -.20), off = new THREE.Vector3(-30, -112, 0);
+  for (let a = -.62 * Math.PI; a >= -2.56 * Math.PI; a -= .1) linePts.push(new THREE.Vector3(285 * Math.cos(a), 0, 200 * Math.sin(a)).applyEuler(e).add(off));
+}
+linePts.push(...[[250, 34, -30], [430, -22, -130], [660, -120, -390], [960, -200, -640]].map(a => new THREE.Vector3(...a)));
+const curve = new THREE.CatmullRomCurve3(linePts, false, 'centripetal');
+const lineU = { lo: { value: 0 }, hi: { value: 0 }, time: { value: 0 } };
+const lineMats = [[2.4, '#FFF7EC', 1], [6, '#F4BE86', .45], [13, '#E9A867', .16]].map(([rad, col, op]) => {
+  const m = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { ...lineU, col: { value: new THREE.Color(col) }, op: { value: op }, base: { value: op } },
+    vertexShader: `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader: `uniform float lo,hi,time,op;uniform vec3 col;varying vec2 vUv;
+      void main(){float u=vUv.x;
+        float vis=smoothstep(lo,lo+.02,u)*(1.-smoothstep(hi-.004,hi,u));
+        float ends=smoothstep(0.,.07,u)*(1.-smoothstep(.9,1.,u));
+        float flow=.62+.38*pow(.5+.5*sin((3.*u-.32*time)*6.2831853),5.);
+        float head=hi<.999?exp(-pow((hi-u)*70.,2.)):0.;
+        vec3 c=col+.4*head; float a=op*(vis*ends*flow+1.6*head*step(u,hi+.02));
+        gl_FragColor=vec4(c,clamp(a,0.,1.));}`,
+  });
+  const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 900, rad, 10, false), m);
+  mesh.renderOrder = 3; group.add(mesh); return m;
+});
+
+// overlays
+const pager = $('#pager');
+PRODUCTS.forEach((p, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', p.name); b.innerHTML = '<i></i>';
+  b.addEventListener('click', () => go(i - active)); pager.appendChild(b);
+});
+let RU = 1, OX = 0, OY = 0, small = false, rx = 720;
+function sizeRing() {
+  small = SMALLQ.matches;
+  if (!small) { RU = Math.min(W / 1440, H / 728); OX = (W - 1440 * RU) / 2; OY = (H - 728 * RU) / 2; }
+  else {
+    RU = Math.min(W / 620, H / 960); OX = W / 2 - 720 * RU;
+    const lb = $('.links').getBoundingClientRect().bottom;
+    OY = Math.max(H / 2 - 440 * RU, lb + 14 - 52 * RU);
+  }
+  rx = small ? 540 : 790;
+  ring.style.setProperty('--r', RU + 'px'); ring.style.setProperty('--ox', OX + 'px'); ring.style.setProperty('--oy', OY + 'px');
+  rr.setPixelRatio(DPR()); rr.setSize(W, H, false);
+  const fcx = (W / 2 - OX) / RU - 720, fcy = 364 - (H / 2 - OY) / RU;
+  const d = (H / RU / 2) / Math.tan(12 * Math.PI / 180);
+  cam.aspect = W / H; cam.position.set(fcx, fcy + 40, d); cam.lookAt(fcx, fcy, 0); cam.updateProjectionMatrix();
+  // curved label paths, in frame px
+  const P = (x, y) => `${OX + x * RU},${OY + y * RU}`;
+  const arcs = small
+    ? { L: [[440, 150], [530, 92], [700, 84]], R: [[745, 84], [905, 92], [1010, 150]] }
+    : { L: [[372, 350], [462, 286], [592, 274]], R: [[884, 292], [990, 278], [1112, 318]] };
+  const dPath = (a, dy) => `M${P(a[0][0], a[0][1] + dy)} Q${P(a[1][0], a[1][1] + dy)} ${P(a[2][0], a[2][1] + dy)}`;
+  $('#arcL').setAttribute('d', dPath(arcs.L, -12)); $('#arcL2').setAttribute('d', dPath(arcs.L, 16));
+  $('#arcR').setAttribute('d', dPath(arcs.R, -10)); $('#arcR2').setAttribute('d', dPath(arcs.R, 18));
+  $('#arcText').setAttribute('font-size', Math.max(12, (small ? 25 : 23) * RU));
+  $('#arcText').querySelectorAll('textPath')[1].setAttribute('startOffset', 46 * RU);
+  $('#arcText').querySelectorAll('textPath')[3].setAttribute('startOffset', 40 * RU);
+}
+let active = 2;
+function setLabels() {
+  const prev = PRODUCTS[(active - 1 + N) % N], next = PRODUCTS[(active + 1) % N], cur = PRODUCTS[active];
+  const split = p => [`${p.name} ·`, p.notes];
+  [$('#tL1').textContent, $('#tL2').textContent] = split(prev);
+  [$('#tR1').textContent, $('#tR2').textContent] = split(next);
+  $('#roastName').textContent = cur.name; $('#roastMeta').textContent = cur.meta;
+  $('#cta').textContent = `Add ${cur.name}`;
+  $('#cta').setAttribute('aria-label', `Add ${cur.name} to cart`);
+  $('#live').textContent = `${cur.name}. ${cur.notes.replace(' / ', ' and ')}. ${cur.meta}.`;
+  [...pager.children].forEach((b, i) => i === active ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+}
+setLabels();
+
+// switching
+let pos = active, sw = null, queued = 0;
+function go(steps) {
+  if (!steps) return;
+  if (steps > N / 2) steps -= N; if (steps < -N / 2) steps += N;
+  if (sw) { queued = steps; return; }
+  if (RM) { pos += steps; active = ((Math.round(pos) % N) + N) % N; setLabels(); need(); return; }
+  sw = { from: pos, to: pos + steps, t0: performance.now(), dur: 600 * Math.sqrt(Math.abs(steps)), flipped: false, dir: Math.sign(steps) };
+  need();
+}
+let drag = null;
+rc.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, used: false }; });
+addEventListener('pointerup', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.used && Math.hypot(dx, dy) < 8 && e.target === rc) {
+    if (e.clientX < W / 3) go(-1); else if (e.clientX > W * 2 / 3) go(1);
+  }
+  drag = null;
+});
+addEventListener('pointermove', e => {
+  if (!drag || drag.used) return;
+  const dx = e.clientX - drag.x;
+  if (Math.abs(dx) > 60) { drag.used = true; go(dx < 0 ? 1 : -1); }
+});
+addEventListener('keydown', e => {
+  if (qNow < .995) return;
+  if (e.key === 'ArrowRight') { go(1); e.preventDefault(); }
+  if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); }
+});
+
+/* ================= main loop ================= */
+let raf = 0, last = performance.now();
+function need() { if (!raf) raf = requestAnimationFrame(frame); }
+let L = 0, Ldir = -1, qNow = 0, introFt = RM ? INTRO_END : 0, introOn = false, introT0 = 0, ringSeen = 0;
+const RAD_K = [[8.30, 0], [8.38, .09], [8.50, .12], [8.62, .20], [8.74, .32], [8.86, .45]];
+const stageBg = [new THREE.Color('#D8CBB8'), new THREE.Color('#EFE6D8')], tmpC = new THREE.Color();
+const v3 = new THREE.Vector3();
+const headline = $('.headline'), outline = $('.outline');
+
+function frame(now) {
+  raf = 0;
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  let more = false;
+
+  // splash
+  if (splashOn) {
+    if (!splashT0) splashT0 = now;
+    const t = (now - splashT0) / 1000;
+    drawSplash(t);
+    if (t > 1.16 && !handed) { handed = true; entrance(); }
+    if (t >= 2.05) { splashOn = false; sp.remove(); html.classList.remove('lock'); }
+    more = true;
+  }
+
+  // scroll state
+  const film = $('#film');
+  const sc = -film.getBoundingClientRect().top;
+  const p = clamp(sc / (3 * H)), q = clamp((sc - 3 * H) / H); qNow = q;
+
+  // intro: stream falls in over the nav
+  if (introOn) {
+    introFt = Math.min(INTRO_END, (now - introT0) / 1000);
+    if (introFt >= INTRO_END) introOn = false; else more = true;
+  }
+  FILM_K[0][1] = introFt;
+  const ft = knots(p, FILM_K);
+  const streamA = q > 0 ? 0 : 1 - smooth(seg(ft, 2.3, 2.8));
+  drawFilm(ft, streamA);
+  if (framesLoaded < NF || pending.size) more = more || !bitmaps.size;
+
+  headline.style.opacity = 1 - smooth(seg(p, .04, .16));
+  outline.style.opacity = smooth(seg(p, .05, .16)) * (1 - smooth(seg(p, .6, .7)));
+  outline.style.transform = `scale(${1 + .07 * seg(p, .05, .45)})`;
+
+  // dive
+  const tr = q < .3 ? 6.94 + 1.36 * q / .3 : 8.30 + .70 * (q - .3) / .7;
+  const dv = smooth(seg(tr, 6.94, 8.30));
+  fc.style.transform = dv > 0 ? `scale(${1 + .22 * dv})` : '';
+  fc.style.filter = dv > 0 ? `brightness(${1 - .38 * dv}) saturate(${1 + .25 * dv})` : '';
+
+  // spokes
+  const tt = p + .4 * q;
+  if (tt > .76 && tt < 1.14) drawRibs(tt); else ribC.style.opacity = 0;
+
+  // landing
+  Ldir = q >= .995 ? 1 : -4.12;
+  if (RM) L = q >= .995 ? 1.53 : 0;
+  else { const nl = clamp(L + dt * Ldir, 0, 1.53); if (nl !== L) { L = nl; more = true; } }
+  const spin = eio(seg(L, 0, .6)), labels = smooth(seg(L, .4, .7)), navL = smooth(seg(L, .6, .8));
+  const ctaLine = smooth(seg(L, .7, .83)), warm = eio(seg(L, 1.17, 1.53));
+
+  // nav
+  const navA = q > .3 ? navL : (1 - smooth(seg(p, .62, .72)));
+  nav.style.opacity = navA; nav.classList.toggle('off', navA < .5);
+
+  // ring
+  const ringOn = q > .28;
+  if (ringOn) {
+    let sp_ = 0, k = 1, lo = 0, hi;
+    if (sw) {
+      k = clamp((now - sw.t0) / sw.dur);
+      pos = lerp(sw.from, sw.to, eio(k));
+      if (k >= .45 && !sw.flipped) { sw.flipped = true; active = ((Math.round(sw.to) % N) + N) % N; setLabels(); }
+      if (k < .45) { lo = eio(k / .45); hi = 1; } else { lo = 0; hi = eio((k - .45) / .55); }
+      sp_ = Math.sin(Math.PI * k) * sw.dir;
+      if (k >= 1) { pos = sw.to; sw = null; if (queued) { const s = queued; queued = 0; go(s); } }
+      more = true;
+    } else {
+      hi = L > 0 ? lerp(.3, 1, eio(seg(L, 0, .55))) : .3 * smooth(seg(tr, 8.70, 9.0));
+    }
+    lineU.lo.value = lo; lineU.hi.value = hi;
+    ringSeen += dt; lineU.time.value = ringSeen;
+    const lineOp = lerp(.7, 1, warm);
+    lineMats.forEach(m => m.uniforms.op.value = m.uniforms.base.value * lineOp);
+
+    const lp = pos - (1 - spin);         // bags travel one step in on landing
+    const swFade = sw ? (k < .3 ? 1 - smooth(k / .3) : k < .55 ? 0 : smooth(seg(k, .55, .85))) : 1;
+    bags.forEach((b, i) => {
+      let dd = ((i - lp) % N + N) % N; if (dd > N / 2) dd -= N;
+      const th = dd * Math.PI / 3;
+      b.holder.position.set(rx * Math.sin(th), BASE, 1190 * (Math.cos(th) - 1));
+      const centre = 1 - smooth(clamp((Math.abs(th) - .35) / .5));
+      let yaw = -th * .22;
+      if (L < 1.53 && !sw) yaw += Math.sin(Math.PI * spin) * .5 * centre * (th < 0 ? -1 : 1);   // capped: photos stay readable
+      if (sw) yaw += sp_ * .5 * centre;
+      b.holder.rotation.y = yaw;
+      const vis = smooth(clamp((Math.cos(th) + .35) / .55));
+      const e = lerp(.62, 1, warm);
+      b.mat.color.setRGB(e, e, e); b.mat.opacity = vis; b.mesh.visible = vis > .01;
+      b.sh.material.opacity = vis * .8; b.holder.renderOrder = Math.round(Math.cos(th) * 10);
+    });
+    group.position.y = -560 * (1 - eout(seg(tr, 8.30, 8.66)));
+    rr.toneMappingExposure = lerp(.62, 1, warm);
+    ring.style.background = '#' + stageBg[1].getHexString();
+    $('.cta').style.setProperty('--fill', warm.toFixed(3));
+    $('.cta').style.opacity = ctaLine;
+    pager.style.opacity = labels; $('#hint').style.opacity = labels * swFade;
+    $('.arcs').style.opacity = labels * swFade;
+    rr.render(scene, cam);
+    // circle reveal, centred on the middle bag
+    if (q >= .995 || (RM && q > .5)) ring.style.clipPath = 'none';
+    else {
+      v3.set(0, BASE + 235 + group.position.y, 0).project(cam);
+      const cx = (v3.x * .5 + .5) * W, cy = (-v3.y * .5 + .5) * H;
+      const full = Math.hypot(W, H) / 2 + 40;
+      const rad = tr < 8.3 ? 0 : tr < 8.86 ? knots(tr, RAD_K) * W : lerp(.45 * W, full, seg(tr, 8.86, 9.0));
+      ring.style.clipPath = `circle(${Math.max(0, rad)}px at ${cx}px ${cy}px)`;
+    }
+    if (q > .5) more = true;       // the line keeps pulsing while the ring is on screen
+  } else ring.style.clipPath = 'circle(0px at 50% 50%)';
+
+  if (more) need();
+}
+
+/* ================= entrance + intro ================= */
+function entrance() {
+  html.classList.add('in');
+  if (!RM) {
+    const ez = { duration: 1000, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' };
+    [...nav.children].forEach((el, i) => el.animate([{ opacity: 0, transform: getComputedStyle(el).transform === 'none' ? 'translateY(-10px)' : `${getComputedStyle(el).transform} translateY(-10px)` }, { opacity: 1 }], { ...ez, delay: i * 80 }));
+    [...headline.querySelectorAll('h1 span, .spec')].forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { ...ez, delay: 220 + i * 120 }));
+  }
+  // wait for the intro frames (max 4 s), then let the stream fall in
+  const t0 = performance.now();
+  const ready = () => {
+    if (RM) { introFt = INTRO_END; need(); return; }
+    const k = Math.round(INTRO_END * FPS);
+    if (blobs.slice(0, k + 1).every(Boolean) || performance.now() - t0 > 4000) { introOn = true; introT0 = performance.now(); need(); }
+    else setTimeout(ready, 60);
+  };
+  ready();
+}
+
+/* ================= snap scroll =================
+   The page only rests on finished scenes; every gesture glides to the next one. */
+const STOPS = [0, 1.25, 2.75, 4];          // × viewport height: hero · crema · spokes · roasts
+let stopI = 0, glide = null, wheelAcc = 0, lastWheel = 0, glideEnd = 0, idleT = 0;
+const stopY = i => Math.round(STOPS[i] * H);
+const nearStop = () => { let b = 0; STOPS.forEach((_, i) => { if (Math.abs(stopY(i) - scrollY) < Math.abs(stopY(b) - scrollY)) b = i; }); return b; };
+function glideTo(i) {
+  i = clamp(i, 0, STOPS.length - 1); stopI = i;
+  const from = scrollY, to = stopY(i), d = Math.abs(to - from) / H;
+  if (Math.abs(to - from) < 2) { scrollTo(0, to); return; }
+  const dur = RM ? 0 : Math.min(2100, 950 + 520 * d);
+  const t0 = performance.now();
+  const step = now => {
+    const x = dur ? clamp((now - t0) / dur) : 1;
+    const e = x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;   // ease-in-out cubic
+    scrollTo(0, from + (to - from) * e);
+    if (x < 1) glide = requestAnimationFrame(step); else { glide = null; glideEnd = performance.now(); }
+  };
+  cancelAnimationFrame(glide); glide = requestAnimationFrame(step);
+}
+const busy = () => splashOn || glide;
+function nudge(dir) { if (!busy()) glideTo(nearStop() + dir); }
+addEventListener('wheel', e => {
+  if (e.ctrlKey) return;                     // pinch-zoom stays native
+  e.preventDefault();
+  const now = performance.now(), gap = now - lastWheel; lastWheel = now;
+  if (busy()) { wheelAcc = 0; return; }
+  if (gap < 140 && now - glideEnd < 900) return;   // trackpad inertia tail after a glide
+  if (gap > 300) wheelAcc = 0;
+  wheelAcc += e.deltaMode ? e.deltaY * 40 : e.deltaY;
+  if (Math.abs(wheelAcc) > 24) { nudge(Math.sign(wheelAcc)); wheelAcc = 0; }
+}, { passive: false });
+let ty0 = null;
+addEventListener('touchstart', e => { ty0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+addEventListener('touchend', e => {
+  if (ty0 == null) return;
+  const dy = ty0 - e.changedTouches[0].clientY; ty0 = null;
+  if (Math.abs(dy) > 40) nudge(Math.sign(dy));
+}, { passive: true });
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea,select')) return;
+  const k = e.key;
+  if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); nudge(1); }
+  else if (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); nudge(-1); }
+  else if (k === 'Home') { e.preventDefault(); if (!busy()) glideTo(0); }
+  else if (k === 'End') { e.preventDefault(); if (!busy()) glideTo(STOPS.length - 1); }
+});
+// scrollbar drags, find-in-page, etc.: once native scrolling settles, finish the move to the nearest scene
+addEventListener('scroll', () => {
+  if (glide || splashOn) return;
+  clearTimeout(idleT);
+  idleT = setTimeout(() => { if (!glide && Math.abs(scrollY - stopY(nearStop())) > 2) glideTo(nearStop()); }, 180);
+}, { passive: true });
+
+/* ================= boot ================= */
+function resize() {
+  W = innerWidth; H = innerHeight;
+  sizeFilm(); sizeRing();
+  if (!glide) scrollTo(0, stopY(stopI));
+  ribR.setPixelRatio(DPR()); ribR.setSize(W, H, false);
+  lastDrawn = -1; lastRect = ''; need();
+}
+initFilmGL();
+resize();
+addEventListener('resize', resize);
+addEventListener('scroll', need, { passive: true });
+fetchFrames();
+if (splashOn) html.classList.add('lock'); else { sp.remove(); entrance(); }
+(document.fonts ? Promise.race([document.fonts.load('800 40px "Big Shoulders Display"'), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve())
+  .then(buildRibs, buildRibs).then(need);
+need();
+</script>
+</body>
+</html>

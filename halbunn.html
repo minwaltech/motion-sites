@@ -180,7 +180,12 @@ const blobs = new Array(NF), bitmaps = new Map(), pending = new Set();
 let framesLoaded = 0;
 const frameURL = k => `halbunn/frames/f${String(k).padStart(3, '0')}.jpg`;
 async function fetchFrames() {
-  const order = [...Array(NF).keys()];
+  // coarse to fine: the intro, then every 8th frame of the whole film, then 4th, 2nd, the rest.
+  // On a slow line the film is complete (if choppy) within a second and sharpens as the gaps fill.
+  const intro = Math.round(INTRO_END * FPS) + 2, order = [], seen = new Set();
+  const add = k => { if (k < NF && !seen.has(k)) { seen.add(k); order.push(k); } };
+  for (let k = 0; k <= intro; k++) add(k);
+  for (const st of [8, 4, 2, 1]) for (let k = 0; k < NF; k += st) add(k);
   let i = 0;
   const worker = async () => {
     while (i < order.length) {

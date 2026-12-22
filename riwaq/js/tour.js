@@ -7,50 +7,42 @@
   // Pick frames by the pixels the picture really covers (it is cropped to fill), not by window size: a scaled laptop screen is short in CSS pixels but still needs full-size frames.
   const slow = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''), lean = slow || conn.effectiveType === '3g' || matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 600;
   const need = Math.max(innerWidth, innerHeight * 16 / 9) * Math.min(devicePixelRatio || 1, 2);
-  const width = slow ? 800 : lean || need <= 1360 ? 1280 : 1920;
-  const base = (params.get('film') === 'test' ? 'film-test/' : 'film/') + width + '/';
+  const av1 = !!document.createElement('video').canPlayType('video/mp4; codecs="av01.0.08M.10"');
+  const base = 'film/' + (!av1 ? 'h264' : lean || need <= 1360 ? '1280' : '1600') + '/';
   const ROOMS = ['kitchen', 'majlis', 'bed'], VIEWS = ['exterior', 'living', ...ROOMS];
   // Horizontal centre of interest of each view (0–1 of the picture), used when a narrow screen crops it.
   const FOCUS = { exterior: .56, living: .53, kitchen: .62, majlis: .47, bed: .56 };
   const POSTER = { exterior: 'hero', living: 'living', kitchen: 'kitchen', majlis: 'majlis', bed: 'bed' };
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), now = () => performance.now();
 
-  /* ---------- loading: blobs are kept, bitmaps are decoded in a small moving window ---------- */
-  const clips = {};
-  for (const c in T.clips) clips[c] = { n: T.clips[c], blobs: [], got: 0, missing: false, asked: false };
-  const jobs = [], MAXNET = lean ? 3 : 6; let net = 0;
-  function order(n) {
-    const o = [0, n - 1], seen = new Set(o);
-    for (const s of [8, 4, 2, 1]) for (let i = 0; i < n; i += s) if (!seen.has(i)) { seen.add(i); o.push(i); }
-    return o;
-  }
-  function load(c, urgent) {
-    const k = clips[c];
-    if (k.missing) return;
-    if (!k.asked) { k.asked = true; const list = order(k.n).map(i => ({ c, i })); urgent ? jobs.unshift(...list) : jobs.push(...list); }
-    else if (urgent) { const mine = jobs.filter(j => j.c === c), rest = jobs.filter(j => j.c !== c); jobs.splice(0, jobs.length, ...mine, ...rest); }
+  /* ---------- loading: every clip is one small video, fetched whole so that playing never waits for the network ---------- */
+  const clips = {};                                          // "kitchen" goes there, "kitchen-back" returns
+  for (const c in T.clips) for (const k of [c, c + '-back']) clips[k] = { n: T.clips[c], url: '', el: null, ready: false, missing: false, asked: false };
+  const jobs = []; let net = 0;
+  function load(k, urgent) {
+    const v = clips[k];
+    if (v.ready || v.missing) return;
+    if (!v.asked) { v.asked = true; urgent ? jobs.unshift(k) : jobs.push(k); }
+    else if (urgent && jobs.includes(k)) jobs.unshift(...jobs.splice(jobs.indexOf(k), 1));
     pump();
   }
   function pump() {
-    while (net < MAXNET && jobs.length) {
-      // a clip's first frame is a probe: nothing else of that clip is requested until it answers
-      const at = jobs.findIndex(j => clips[j.c].missing || j.i === 0 || clips[j.c].got);
-      if (at < 0) return;
-      const j = jobs.splice(at, 1)[0], k = clips[j.c];
-      if (k.missing) continue;
-      net++;
-      fetch(`${base}${j.c}/${String(j.i).padStart(3, '0')}.webp`, { priority: 'low' })
+    while (net < 2 && jobs.length) {
+      const k = jobs.shift(), v = clips[k]; net++;
+      fetch(`${base}${k}.mp4`, { priority: 'low' })
         .then(r => { if (!r.ok) throw r.status; return r.blob(); })
-        .then(b => { k.blobs[j.i] = b; k.got++; })
-        .catch(s => { if (typeof s !== 'number' && !j.again) jobs.push({ ...j, again: true }); else if (j.i === 0) { k.missing = true; jobs.splice(0, jobs.length, ...jobs.filter(x => x.c !== j.c)); } })
-        .finally(() => { net--; if (!jobs.some(x => x.c === j.c)) clipDone(j.c); if (j.i === 0) warm(); pump(); });
+        .then(b => { v.url = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); v.ready = true; })
+        .catch(e => { if (typeof e === 'number' || v.again) v.missing = true; else { v.again = true; jobs.push(k); } })
+        .finally(() => { net--; if (k === 'enter') others(); warm(); pump(); });
     }
   }
   let next = false;
-  function clipDone(c) {
-    if (c !== 'enter' || next) return;
+  function others() {                                        // the rooms, then the ways back; a light connection gets each way back when its room is entered
+    if (next) return;
     next = true; ROOMS.forEach(poster);
-    if (!conn.saveData && !/2g/.test(conn.effectiveType || '')) ROOMS.forEach(r => load(r));
+    if (slow) return;
+    ROOMS.forEach(r => load(r));
+    if (!lean) ['enter', ...ROOMS].forEach(r => load(r + '-back'));
   }
   const posters = {};
   function poster(v) {
@@ -60,36 +52,21 @@
     im.decode().then(() => { im.ok = true; if (!seg && state === v) rest(); }, () => {});
   }
 
-  const cache = new Map(); let decoding = 0;                 // "clip:i" -> bitmap | null while decoding
-  const nearestBlob = (k, i) => { for (let d = 0; d < k.n; d++) { if (k.blobs[i - d]) return i - d; if (k.blobs[i + d]) return i + d; } return -1; };
-  const toBitmap = window.createImageBitmap ? b => createImageBitmap(b) : b => { const im = new Image(), u = URL.createObjectURL(b); im.src = u; return im.decode().then(() => im).finally(() => URL.revokeObjectURL(u)); };
-  let keep = new Set();
-  function want(list) {                                      // list of [clip, i]; everything else is released
-    const keys = [];
-    for (const [c, i] of list) { const j = nearestBlob(clips[c], i); if (j >= 0) keys.push([c, j, c + ':' + j]); }
-    keep = new Set(keys.map(k => k[2])); if (shown) keep.add(shown);
-    for (const [key, b] of cache) if (b && !keep.has(key)) { b.close?.(); cache.delete(key); }
-    for (const [c, j, key] of keys) {
-      if (cache.has(key) || decoding >= 6) continue;
-      cache.set(key, null); decoding++;
-      toBitmap(clips[c].blobs[j]).then(b => { if (keep.has(key)) cache.set(key, b); else { b.close?.(); cache.delete(key); } }, () => cache.delete(key))
-        .finally(() => { decoding--; if (!seg && decoding < 3) warm(); });
-    }
+  function player(k) {
+    const v = clips[k];
+    if (!v.el && v.ready) { const e = v.el = document.createElement('video'); e.muted = e.playsInline = true; e.setAttribute('muted', ''); e.setAttribute('playsinline', ''); e.preload = 'auto'; e.src = v.url; e.load(); }
+    return v.el;
   }
-  function warm() {                                          // decode the first frames of every clip that can start here
-    if (seg || RM.matches) return;
-    const l = [], first = c => { for (let k = 0; k < 6; k++) l.push([c, k]); }, last = c => { for (let k = 0; k < 6; k++) l.push([c, clips[c].n - 1 - k]); };
-    if (state === 'exterior') first('enter'); else if (state === 'living') { last('enter'); ROOMS.forEach(first); } else last(state);
-    want(l);
-  }
+  function only(keys) { for (const k in clips) if (clips[k].el && !keys.includes(k)) { const e = clips[k].el; clips[k].el = null; e.pause(); e.removeAttribute('src'); e.load(); } keys.forEach(player); }   // phones allow few decoders at once
+  function warm() { if (!seg && !RM.matches) only(state === 'exterior' ? ['enter'] : state === 'living' ? ['enter-back', ...ROOMS] : [state + '-back']); }   // the first picture of every clip that can start here is decoded and waiting
 
   /* ---------- drawing ---------- */
   // On a portrait screen the interior picture fills only the part above the panel, which also shows more of the room.
-  let W = 0, H = 0, inner = 0, focus = FOCUS.exterior, shown = '';
+  let W = 0, H = 0, inner = 0, focus = FOCUS.exterior, melt = 0;
   const boxH = v => v === 'exterior' ? H : inner;
   function place(iw, ih, f, bh) { const s = Math.max(W / iw, bh / ih), w = iw * s, h = ih * s; return { w, h, x: clamp(W / 2 - f * w, W - w, 0), y: (bh - h) / 2 }; }
   function paint(im, f, bh, a = 1) {
-    const p = place(im.naturalWidth || im.width, im.naturalHeight || im.height, f, bh), k = cv.width / W;
+    const p = place(im.videoWidth || im.naturalWidth || im.width, im.videoHeight || im.naturalHeight || im.height, f, bh), k = cv.width / W;
     g.imageSmoothingQuality = 'high'; g.globalAlpha = a; g.drawImage(im, p.x * k, p.y * k, p.w * k, p.h * k);
     if (bh < H) { g.fillStyle = '#1D1722'; g.fillRect(0, bh * k, cv.width, cv.height); }
     g.globalAlpha = 1; cv.style.visibility = 'visible';
@@ -111,12 +88,18 @@
     });
   }
   function rest() {
-    const im = posters[state]; focus = FOCUS[state];
+    const im = posters[state]; focus = FOCUS[state]; cancelAnimationFrame(melt);
     if (im && im.ok) paint(im, focus, boxH(state));
-    else if (state !== 'exterior') { poster(state); const k = restFrame(state); if (k) paint(k, focus, boxH(state)); }
+    else if (state !== 'exterior') poster(state);            // the clip's last picture stays until the still arrives
     else cv.style.visibility = 'hidden';                     // the <img> underneath is the same picture
   }
-  const restFrame = v => { const [c, i] = v === 'living' ? ['enter', clips.enter.n - 1] : [v, clips[v].n - 1]; return cache.get(c + ':' + i); };
+  function restSoftly() {                                    // the still is a touch sharper than the video: let it melt in
+    const im = posters[state], t0 = now();
+    if (!im?.ok || RM.matches) return rest();
+    focus = FOCUS[state]; cancelAnimationFrame(melt);
+    const step = t => { const p = clamp((t - t0) / 320); if (seg) return; if (p >= 1) return rest(); paint(im, focus, boxH(state), .22); melt = requestAnimationFrame(step); };
+    melt = requestAnimationFrame(step);
+  }
 
   /* ---------- playing ---------- */
   let state = 'exterior', target = 'exterior', queue = [], seg = null, raf = 0, dog = 0, hadFocus = false;
@@ -129,28 +112,22 @@
   function go(v) {
     if (seg || glide || v === state || !VIEWS.includes(v)) return false;
     target = v; poster(v);
-    const p = path(state, v).map(([c, dir, to]) => ({ c, dir, to, dur: clips[c].n / T.fps * 1000 }));
-    p.forEach(s => load(s.c, true));
-    // Too little of a clip to show movement, or reduced motion: one cross-fade straight to the destination.
-    queue = RM.matches || p.some(s => clips[s.c].got < clips[s.c].n * .4) ? [{ fade: true, to: v, dur: RM.matches ? 350 : 650 }] : p;
+    const p = path(state, v).map(([c, dir, to]) => ({ c, k: dir > 0 ? c : c + '-back', dir, to, dur: T.clips[c] / T.fps * 1000 }));
+    p.forEach(s => load(s.k, true));
+    // A clip that has not arrived yet, or reduced motion: one cross-fade straight to the destination.
+    queue = RM.matches || p.some(s => !clips[s.k].ready) ? [{ fade: true, to: v, dur: RM.matches ? 350 : 650 }] : p;
     hadFocus = stage.contains(document.activeElement);
     stage.dataset.busy = ''; access(); start(queue.shift());
-    clearTimeout(dog); dog = setTimeout(finish, [seg, ...queue].reduce((t, s) => t + s.dur + 500, 600));   // if frames stop coming, still arrive
+    clearTimeout(dog); dog = setTimeout(finish, [seg, ...queue].reduce((t, s) => t + s.dur + 1200, 800));   // if the video stalls, still arrive
     if (hadFocus) $('.skipclip').focus({ preventScroll: true });
     return true;
   }
   function start(s) {
-    seg = s; s.t0 = null; s.wait = now(); s.f0 = focus;
+    seg = s; s.t0 = null; s.wait = now(); s.f0 = focus; cancelAnimationFrame(melt);
+    if (s.k) { only([s.k, queue[0]?.k].filter(Boolean)); s.el = player(s.k); if (s.el.currentTime) s.el.currentTime = 0; s.el.play().catch(() => { if (seg === s) { s.el.pause(); queue = []; start({ fade: true, to: target, dur: 650 }); } }); }
     if (s.fade) { s.snap = document.createElement('canvas'); s.snap.width = cv.width; s.snap.height = cv.height; if (cv.style.visibility === 'visible') s.snap.getContext('2d').drawImage(cv, 0, 0); else if (posterEl.complete && posterEl.naturalWidth) { paint(posterEl, focus, H); s.snap.getContext('2d').drawImage(cv, 0, 0); } }
     cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   }
-  const at = (s, f) => s.dir > 0 ? f : clips[s.c].n - 1 - f;
-  function ahead(s, f) {                                     // the decode window runs on into the next clip
-    const l = [], n = width > 1280 ? 12 : 18;
-    for (let k = 0; k < n; k++) { if (f + k < clips[s.c].n) l.push([s.c, at(s, f + k)]); else if (queue[0]?.c) l.push([queue[0].c, at(queue[0], f + k - clips[s.c].n)]); }
-    return l;
-  }
-  function bestFrame(c, i) { let b = null, bd = 1e9; for (const [key, bm] of cache) { if (!bm) continue; const [kc, ki] = key.split(':'); if (kc === c && Math.abs(ki - i) < bd) { bd = Math.abs(ki - i); b = key; } } return b; }
   function tick(t) {
     if (!seg) return;
     const s = seg;
@@ -161,23 +138,24 @@
       if (im.ok) { g.drawImage(s.snap, 0, 0, cv.width, cv.height); paint(im, FOCUS[s.to], boxH(s.to), p); }
       if (p >= 1) return arrive();
     } else {
-      const f = s.t0 === null ? 0 : Math.min(clips[s.c].n - 1, Math.floor((t - s.t0) * T.fps / 1000));
-      want(ahead(s, f));
-      const i = at(s, f), key = bestFrame(s.c, i);
-      if (s.t0 === null && (key || t - s.wait > 450)) s.t0 = t;
-      if (key) { const q = f / (clips[s.c].n - 1), h0 = boxH(s.c === 'enter' && s.dir > 0 ? 'exterior' : 'living'); focus = s.f0 + (FOCUS[s.to] - s.f0) * q; shown = key; paint(cache.get(key), focus, h0 + (boxH(s.to) - h0) * q); }
-      if (s.t0 !== null && t - s.t0 >= s.dur) return arrive();
+      const e = s.el;
+      if (e.readyState > 1 && !e.seeking) {
+        const q = clamp(e.currentTime / e.duration || 0), h0 = boxH(s.c === 'enter' && s.dir > 0 ? 'exterior' : 'living');
+        focus = s.f0 + (FOCUS[s.to] - s.f0) * q; paint(e, focus, h0 + (boxH(s.to) - h0) * q);
+        if (e.ended) return arrive();
+      }
     }
     raf = requestAnimationFrame(tick);
   }
   function arrive() { if (queue.length) { focus = FOCUS[seg.to]; start(queue.shift()); } else finish(); }
   function finish() {                                        // end of the last clip, "skip", hidden tab and watchdog all land here
     if (!seg) return;
-    clearTimeout(dog); cancelAnimationFrame(raf);
-    seg = null; queue = []; settleAt(target);
+    clearTimeout(dog); cancelAnimationFrame(raf); seg.el?.pause();
+    const played = seg.el?.ended; seg = null; queue = []; settleAt(target, played);
   }
-  function settleAt(v) {
-    state = target = v; ended = now(); shown = ''; delete stage.dataset.busy; stage.dataset.state = v; rest(); label(); spots(); access(); warm();
+  function settleAt(v, soft) {
+    state = target = v; ended = now(); delete stage.dataset.busy; stage.dataset.state = v; soft ? restSoftly() : rest(); label(); spots(); access(); warm();
+    if (next && !slow && v !== 'exterior') load((v === 'living' ? 'enter' : v) + '-back', v !== 'living');
     if (hadFocus) { hadFocus = false; /* the panel is still fading in, and a hidden button cannot take focus */ setTimeout(() => (v === 'exterior' ? $('#enter') : $(`.rooms [data-go=${v}]`)).focus({ preventScroll: true }), 120); }
   }
   const fill = r => { $('#rname').textContent = r.name; $('#rsize').textContent = r.size; $('#rtext').textContent = r.text; };
@@ -267,9 +245,9 @@
   stage.dataset.state = state; fill(T.rooms.living); size(); access();
   if (T.rooms[room]) settleAt(room);                         // property page links straight to a room
   onScroll(); setTimeout(() => stage.dataset.ready = '', 80);
-  const film = () => load('enter'), boot = () => { poster('living'); document.readyState === 'complete' ? film() : (addEventListener('load', film, { once: true }), setTimeout(film, 6000)); };
+  const film = () => state === 'exterior' ? load('enter') : others(), boot = () => { poster('living'); document.readyState === 'complete' ? film() : (addEventListener('load', film, { once: true }), setTimeout(film, 6000)); };
   posterEl.complete ? boot() : ['load', 'error'].forEach(ev => posterEl.addEventListener(ev, boot, { once: true }));
   document.fonts?.ready.then(size);
 
-  window.RiwaqTour = { edge, go, finish, tick, nudge, get state() { return state; }, get busy() { return !!seg; }, get seg() { return seg; }, get gliding() { return !!glide; }, clips, cache, base };
+  window.RiwaqTour = { edge, go, finish, tick, nudge, get state() { return state; }, get busy() { return !!seg; }, get seg() { return seg; }, get gliding() { return !!glide; }, clips, base };
 })();

@@ -14,7 +14,7 @@
   /* ---------- loading: blobs are kept, bitmaps are decoded in a small moving window ---------- */
   const clips = {};
   for (const c in T.clips) clips[c] = { n: T.clips[c], blobs: [], got: 0, missing: false, asked: false };
-  const jobs = [], MAXNET = slow ? 3 : 6; let net = 0;
+  const jobs = [], MAXNET = lean ? 3 : 6; let net = 0;
   function order(n) {
     const o = [0, n - 1], seen = new Set(o);
     for (const s of [8, 4, 2, 1]) for (let i = 0; i < n; i += s) if (!seen.has(i)) { seen.add(i); o.push(i); }
@@ -34,7 +34,7 @@
       const j = jobs.splice(at, 1)[0], k = clips[j.c];
       if (k.missing) continue;
       net++;
-      fetch(`${base}${j.c}/${String(j.i).padStart(3, '0')}.webp`)
+      fetch(`${base}${j.c}/${String(j.i).padStart(3, '0')}.webp`, { priority: 'low' })
         .then(r => { if (!r.ok) throw r.status; return r.blob(); })
         .then(b => { k.blobs[j.i] = b; k.got++; })
         .catch(s => { if (typeof s !== 'number' && !j.again) jobs.push({ ...j, again: true }); else if (j.i === 0) { k.missing = true; jobs.splice(0, jobs.length, ...jobs.filter(x => x.c !== j.c)); } })
@@ -125,7 +125,7 @@
     target = v; poster(v);
     const p = path(state, v).map(([c, dir, to]) => ({ c, dir, to, dur: clips[c].n / T.fps * 1000 }));
     p.forEach(s => load(s.c, true));
-    queue = RM.matches || p.some(s => clips[s.c].got < 6) ? [{ fade: true, to: v, dur: RM.matches ? 350 : 650 }] : p;
+    queue = RM.matches || p.some(s => clips[s.c].got < clips[s.c].n * .4) ? [{ fade: true, to: v, dur: RM.matches ? 350 : 650 }] : p;
     hadFocus = stage.contains(document.activeElement);
     stage.dataset.busy = ''; access(); start(queue.shift());
     clearTimeout(dog); dog = setTimeout(finish, [seg, ...queue].reduce((t, s) => t + s.dur + 500, 600));   // if frames stop coming, still arrive
@@ -259,7 +259,7 @@
   stage.dataset.state = state; fill(T.rooms.living); size(); access();
   if (T.rooms[room]) settleAt(room);                         // property page links straight to a room
   onScroll(); setTimeout(() => stage.dataset.ready = '', 80);
-  const boot = () => { poster('living'); load('enter'); };
+  const film = () => load('enter'), boot = () => { poster('living'); document.readyState === 'complete' ? film() : (addEventListener('load', film, { once: true }), setTimeout(film, 6000)); };
   posterEl.complete ? boot() : ['load', 'error'].forEach(ev => posterEl.addEventListener(ev, boot, { once: true }));
   document.fonts?.ready.then(size);
 

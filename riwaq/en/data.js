@@ -1,0 +1,63 @@
+window.RIWAQ = {
+  cities: ['Jeddah', 'Riyadh', 'Khobar'],
+  types: ['Villa', 'Apartment', 'Penthouse', 'Duplex', 'Chalet'],
+  properties: [
+    { id: 'sahel', name: 'Villa Sahel', city: 'Jeddah', area: 'North Obhur', type: 'Villa', deal: 'Sale', price: 14500000, beds: 5, baths: 6, built: 720, land: 1150, parking: 4, year: 2025, tour: true,
+      line: 'Twenty-six metres of glass, with the pool between the living room and the sea.',
+      text: 'The villa is drawn around a single line: from the majlis door to the far end of the kitchen, you can see the water. Travertine runs from inside to outside, and walnut warms it. The majlis has its own entrance and its own mashrabiya, and the main suite sits alone upstairs with a balcony over the sea.',
+      features: ['Lit pool, 13 × 7.5 m', 'Separate majlis with a mashrabiya', 'Linear gas fireplace', 'Kitchen with a marble island', 'Main suite with a balcony', 'Shaded outdoor lounge', 'Four parking spaces', 'Staff room with a bathroom'],
+      shots: ['The front and the pool at sunset', 'The living room and stone fireplace', 'The majlis and its mashrabiya', 'The kitchen and dining table', 'The main bedroom suite', 'The timber deck beside the pool'] },
+    { id: 'hittin', name: 'Villa Hittin', city: 'Riyadh', area: 'Hittin', type: 'Villa', deal: 'Sale', price: 9800000, beds: 5, baths: 6, built: 610, land: 750, parking: 3, year: 2024,
+      line: 'Two blocks of white render, and deep shade that keeps the afternoon sun off the glass.',
+      text: 'A house for the Riyadh climate: deep canopies, glass that faces north, and a pool that is in shade for half the day. The ground floor opens up for guests, and the floor above stays quiet for the family.',
+      features: ['Deep concrete canopies', 'Private pool', 'Majlis and dining room', 'Five bedroom suites', 'Concealed air conditioning', 'Three parking spaces'],
+      shots: ['The front in full daylight', 'The living room by day', 'The dining room and kitchen'] },
+    { id: 'penthouse', name: 'Corniche Penthouse', city: 'Khobar', area: 'Corniche', type: 'Penthouse', deal: 'Sale', price: 6200000, beds: 4, baths: 5, built: 410, land: 0, parking: 3, year: 2025,
+      line: 'City lights on three sides, twenty-four floors up.',
+      text: 'The whole top floor, for one household. The living room is glass from floor to ceiling, the kitchen hides behind a wall of dark timber, and the lift opens inside the home.',
+      features: ['Twenty-fourth floor', 'Private lift', 'Glass on three sides', 'Hidden kitchen', 'Four bedrooms', 'Three parking spaces'],
+      shots: ['The living room and the city at night', 'The kitchen and dining table', 'The main bedroom'] },
+    { id: 'courtyard', name: 'Courtyard House', city: 'Riyadh', area: 'Diriyah', type: 'Villa', deal: 'Sale', price: 7400000, beds: 4, baths: 5, built: 480, land: 640, parking: 2, year: 2023,
+      line: 'The house wraps around palms and water, and shows the street nothing but its wall.',
+      text: 'The Najdi house in today’s language: a clay-coloured wall outside, and inside, a courtyard open to the sky that every room looks onto. Here, privacy comes from the design, not from the curtains.',
+      features: ['Inner courtyard with palms', 'Reflecting pool', 'Clay-coloured walls', 'Shaded arcade', 'Four bedrooms', 'Two parking spaces'],
+      shots: ['The courtyard, the palms and the pool', 'The majlis lit by its mashrabiya'] },
+    { id: 'corniche', name: 'Shati Apartment', city: 'Jeddah', area: 'Ash Shati', type: 'Apartment', deal: 'Sale', price: 2350000, beds: 3, baths: 3, built: 185, land: 0, parking: 2, year: 2024,
+      line: 'Three bedrooms and one large living room, with the sea at the end of it.',
+      text: 'A family apartment that is easy to live in: the entrance does not look into the living room, the open kitchen can be closed off, and the main bedroom is kept away from the street.',
+      features: ['Sea view', 'Open kitchen', 'Three bedrooms', 'Laundry room', 'Two parking spaces', 'Two lifts'],
+      shots: ['The living room and the sea by day', 'The main bedroom'] },
+    { id: 'malqa', name: 'Malqa Duplex', city: 'Riyadh', area: 'Al Malqa', type: 'Duplex', deal: 'Sale', price: 3150000, beds: 4, baths: 5, built: 330, land: 300, parking: 2, year: 2025,
+      line: 'A narrow front and a deep house, with a back garden nobody overlooks.',
+      text: 'A clever answer to a 300-metre plot: a staircase in the middle organises the house, light comes in from front and back, and two cars park inside the boundary.',
+      features: ['Back garden', 'Four bedrooms', 'Majlis with a side entrance', 'Usable roof terrace', 'Two covered parking spaces'],
+      shots: ['The front in the evening', 'The family living room'] },
+    { id: 'halfmoon', name: 'Half Moon Chalet', city: 'Khobar', area: 'Half Moon Beach', type: 'Chalet', deal: 'Rent', price: 180000, beds: 3, baths: 3, built: 210, land: 500, parking: 2, year: 2022,
+      line: 'One floor on the sand, with a deck larger than the living room.',
+      text: 'A single-storey holiday house. The glass doors open all the way, so the deck becomes part of the living room, and the sand is a few steps away.',
+      features: ['Right on the beach', 'Large timber deck', 'Three bedrooms', 'Outdoor kitchen', 'Fully furnished', 'Two parking spaces'],
+      shots: ['The chalet and its deck on the sand', 'The living room, open to the deck'] },
+    { id: 'yasmin', name: 'Villa Yasmin', city: 'Riyadh', area: 'Al Yasmin', type: 'Villa', deal: 'Rent', price: 320000, beds: 5, baths: 6, built: 540, land: 600, parking: 3, year: 2021,
+      line: 'A family house, ready to move into, close to schools and main roads.',
+      text: 'A villa with a practical family layout: two majlis rooms, an upstairs living room for the children, and a large kitchen with a door to the garden. Maintained and ready for you to move straight in.',
+      features: ['Two majlis rooms', 'Upstairs living room', 'Front garden', 'Five bedrooms', 'Large kitchen', 'Three parking spaces'],
+      shots: ['The front and the garden in the morning', 'The dining room and kitchen'] }
+  ],
+  areas: [
+    { name: 'North Obhur', city: 'Jeddah', text: 'Where Jeddah stretches north along the sea. Large villas, marinas, and calmer traffic than the city centre.', fits: 'For people who want the sea every day, not just on holiday.' },
+    { name: 'Ash Shati', city: 'Jeddah', text: 'Residential towers on the Corniche, with shops and services a few steps away. Mostly apartments.', fits: 'For small families and anyone who works in north Jeddah.' },
+    { name: 'Hittin', city: 'Riyadh', text: 'North Riyadh: modern villas, wide streets, and cafés and schools nearby.', fits: 'For families looking for a newer villa.' },
+    { name: 'Al Malqa', city: 'Riyadh', text: 'Smaller plots and smarter designs, with plenty of modern duplexes.', fits: 'For a couple’s first home.' },
+    { name: 'Diriyah', city: 'Riyadh', text: 'Najd’s history and its palm groves, where new buildings respect the colour of clay.', fits: 'For anyone who wants a house with a story.' },
+    { name: 'Corniche', city: 'Khobar', text: 'Khobar’s front on the Gulf: towers, restaurants and a long promenade.', fits: 'For people who would rather walk in the evening than drive.' }
+  ],
+  tour: { // frames: film/<w>/<clip>/<NNN>.webp from 000; w = 1280 or 800. Every clip after "enter" starts at the living room; play it backwards to return.
+    clips: { enter: 132, kitchen: 64, majlis: 64, bed: 100 }, fps: 24,
+    rooms: {
+      living: { name: 'Living room', size: '90 m²', text: 'A sofa about four metres long, and a linear gas fire set into a wall of travertine.' },
+      kitchen: { name: 'Kitchen and dining', size: '81 m²', text: 'A marble island with four stools, and a table for six under three globes of light.' },
+      majlis: { name: 'Majlis', size: '61 m²', text: 'Floor seating for fifteen guests in front of a lit mashrabiya, with its own door from the garden.' },
+      bed: { name: 'Bedroom suite', size: '76 m²', text: 'Alone on the upper floor, with a balcony over the sea.' }
+    }
+  }
+};

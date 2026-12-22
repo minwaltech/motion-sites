@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رُواق | عقارات في جدة والرياض والخبر</title>
+<meta name="description" content="ادخل البيت من شاشتك أولاً: جولة داخل فيلا الساحل، ثم فلل وشقق وشاليهات للبيع والإيجار في جدة والرياض والخبر.">
+<meta name="theme-color" content="#1D1722">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="رُواق">
+<meta property="og:title" content="رُواق | عقارات في جدة والرياض والخبر">
+<meta property="og:description" content="ادخل البيت من شاشتك أولاً: جولة داخل فيلا الساحل، ثم فلل وشقق وشاليهات للبيع والإيجار في جدة والرياض والخبر.">
+<meta property="og:image" content="https://minwaltech.github.io/motion-sites/riwaq/img/share.jpg">
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="img/poster-hero.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="fonts/alexandria-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="expect" href="#ready" blocking="render">
+</head>
+<body class="home">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="head on-stage">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="رُواق، الصفحة الرئيسية">رُواق</a>
+    <a class="find" href="listings.html" data-find aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.2 16.2 21 21"/></svg><span>ابحث</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">القائمة</button>
+    <nav class="nav" id="nav" aria-label="الرئيسية">
+      <a href="listings.html">العقارات</a>
+      <a href="areas.html">الأحياء</a>
+      <a href="services.html">الخدمات</a>
+      <a href="about.html">عن رُواق</a>
+      <a class="fav" href="listings.html?fav=1">المفضلة<span data-favcount></span></a>
+      <a class="lang" href="en/index.html" lang="en" hreflang="en">English</a>
+      <a class="btn" href="contact.html">احجز معاينة</a>
+    </nav>
+  </div>
+</header>
+<div class="tourwrap"><section class="stage" id="stage" data-state="exterior" aria-label="جولة داخل فيلا الساحل">
+  <img class="poster" src="img/poster-hero.webp" alt="فيلا الساحل وقت الغروب: واجهة زجاجية مضاءة يمتد أمامها المسبح" width="1600" height="900" fetchpriority="high">
+  <canvas aria-hidden="true"></canvas>
+  <p class="vh" id="say" aria-live="polite"></p>
+  <div class="hero"><div class="wrap">
+    <div><h1>رُواق</h1><p>ترى البيت من الداخل قبل أن تزوره. ابدأ بفيلا الساحل في جدة.</p></div>
+    <button class="btn go" id="enter" type="button">ادخل البيت</button>
+  </div></div>
+  <div class="inside">
+    <button class="spot" type="button" data-go="kitchen" data-x=".9" data-y=".36">المطبخ والطعام <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    <button class="spot" type="button" data-go="majlis" data-x=".06" data-y=".42"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> المجلس</button>
+    <button class="spot" type="button" data-go="bed" data-x=".45" data-y=".12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg> جناح النوم في الأعلى</button>
+    <div class="panel wrap">
+      <div class="room"><h2><b id="rname">الصالة</b><span id="rsize"></span></h2><p id="rtext"></p></div>
+      <div class="tools"><nav aria-label="غرف البيت"><ul class="rooms"><li><button type="button" data-go="exterior">الواجهة</button></li><li><button type="button" data-go="living">الصالة</button></li><li><button type="button" data-go="kitchen">المطبخ</button></li><li><button type="button" data-go="majlis">المجلس</button></li><li><button type="button" data-go="bed">جناح النوم</button></li></ul></nav>
+      <button class="cont" id="on" type="button"><span>أكمل إلى العقارات</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></i></button></div>
+    </div>
+  </div>
+  <button class="btn skipclip" type="button">تخطَّ</button>
+</section></div>
+<main id="main" tabindex="-1">
+<noscript><p class="wrap">هذه الصفحة تحتاج إلى جافاسكربت لعرض العقارات. فعّله من إعدادات المتصفح ثم أعد التحميل.</p></noscript>
+<section class="say" id="say-s"><div class="screen wrap"><p id="line"><span>امشِ في البيت قبل أن تزوره.</span> من الباب إلى الصالة، ثم المطبخ والمجلس، حتى شرفة تطل على البحر. فإذا وصلت إليه، وصلت وأنت تعرفه.</p></div></section>
+<section class="reel" id="reel" aria-labelledby="reel-h"><div class="screen">
+  <div class="reel-head wrap"><h2 id="reel-h">خمسة بيوت لا تتشابه</h2><a class="link" href="listings.html">كل العقارات</a></div>
+  <div class="reel-track" id="feat"></div><div class="reel-bar" aria-hidden="true"><i></i></div></div></section>
+<section class="flag" id="flag" aria-labelledby="flag-h"><div class="screen"></div></section>
+<section class="sec ars-s" data-tone="day"><div class="wrap">
+  <div class="areas-head"><h2 data-lines>الحي قبل البيت</h2><p class="lead">البيت يمكن تعديله، والحي لا. اقرأ لمن يناسب كل حي.</p></div>
+  <ul class="ars" id="areas"></ul><p style="padding-block-start:40px"><a class="link" href="areas.html">دليل الأحياء كاملاً</a></p>
+</div></section>
+<section class="sec deck-s" data-tone="day" style="padding-block-start:0"><div class="wrap">
+  <h2 data-lines>من أول معاينة إلى استلام المفتاح</h2>
+  <ol class="deck"><li style="--i:0"><span class="n" aria-hidden="true">1</span><h3>نحدد ما تحتاجه</h3><p>المدينة والميزانية وعدد الغرف، وما لا تتنازل عنه.</p></li><li style="--i:1"><span class="n" aria-hidden="true">2</span><h3>تعاين البيت</h3><p>في وقتين مختلفين إن أمكن: نهاراً للضوء، ومساءً للحركة والضجيج.</p></li><li style="--i:2"><span class="n" aria-hidden="true">3</span><h3>نتفق كتابةً</h3><p>السعر والعربون ومدة الإفراغ وما يبقى في البيت، في ورقة واحدة.</p></li><li style="--i:3"><span class="n" aria-hidden="true">4</span><h3>نفحص الصك والمبنى</h3><p>تطابق الصك مع العقار، وتقرير فحص هندسي، وموافقة التمويل إن وُجد.</p></li><li style="--i:4"><span class="n" aria-hidden="true">5</span><h3>تنتقل الملكية</h3><p>يُفرغ الصك باسمك ويُسدَّد المبلغ في الجلسة نفسها، ثم تستلم المفاتيح.</p></li></ol>
+</div></section>
+<section class="sec"><div class="wrap"><h2 data-lines>خدمات المكتب</h2></div>
+  <ul class="svcs wrap" id="svcs"><li class="sv on"><div class="pic bare"><img src="img/p/hittin-1.webp" srcset="img/p/hittin-1-s.webp 800w, img/p/hittin-1.webp 1600w" sizes="(max-width: 899px) 100vw, 70vw" alt="" loading="lazy" width="1600" height="900"></div><button type="button" class="sv-k" aria-expanded="true" aria-controls="sv-sell"><span>بيع عقارك</span></button><div class="sv-b" id="sv-sell"><h3>بيع عقارك</h3><p>نصوّره ونكتب عنه بدقة، ونرتّب المعاينات، ونرافقك حتى الإفراغ.</p><a class="link" href="services.html#sell">تفاصيل الخدمة</a></div></li><li class="sv"><div class="pic bare"><img src="img/p/halfmoon-1.webp" srcset="img/p/halfmoon-1-s.webp 800w, img/p/halfmoon-1.webp 1600w" sizes="(max-width: 899px) 100vw, 70vw" alt="" loading="lazy" width="1600" height="900"></div><button type="button" class="sv-k" aria-expanded="false" aria-controls="sv-rent"><span>تأجير عقارك</span></button><div class="sv-b" id="sv-rent"><h3>تأجير عقارك</h3><p>نعرضه على من يناسبه، ونجهّز العقد ومحضر التسليم.</p><a class="link" href="services.html#rent">تفاصيل الخدمة</a></div></li><li class="sv"><div class="pic bare"><img src="img/p/penthouse-2.webp" srcset="img/p/penthouse-2-s.webp 800w, img/p/penthouse-2.webp 1600w" sizes="(max-width: 899px) 100vw, 70vw" alt="" loading="lazy" width="1600" height="900"></div><button type="button" class="sv-k" aria-expanded="false" aria-controls="sv-manage"><span>إدارة عقارك</span></button><div class="sv-b" id="sv-manage"><h3>إدارة عقارك</h3><p>تحصيل وصيانة ومتابعة، مع كشف شهري واضح.</p><a class="link" href="services.html#manage">تفاصيل الخدمة</a></div></li><li class="sv"><div class="pic bare"><img src="img/p/courtyard-1.webp" srcset="img/p/courtyard-1-s.webp 800w, img/p/courtyard-1.webp 1600w" sizes="(max-width: 899px) 100vw, 70vw" alt="" loading="lazy" width="1600" height="900"></div><button type="button" class="sv-k" aria-expanded="false" aria-controls="sv-value"><span>تقييم عقارك</span></button><div class="sv-b" id="sv-value"><h3>تقييم عقارك</h3><p>سعر مبني على ما بيع حوله، لا على ما يُعرض فقط.</p><a class="link" href="services.html#value">تفاصيل الخدمة</a></div></li></ul>
+</section>
+<section class="close" id="close" data-over><div class="screen"><div class="close-pic pic bare" aria-hidden="true"><img src="img/poster-hero.webp" alt="" loading="lazy" width="1600" height="900"></div><div class="close-shade"></div><p class="giant" aria-hidden="true"><span class="giant-w">رُواق</span></p>
+  <div class="close-b"><h2>شاهد البيت بنفسك</h2><p class="lead">اختر العقار واليوم والوقت. تستغرق المعاينة نحو نصف ساعة، ويمكنك أن تحضر معك من تثق برأيه.</p><div class="btns"><a class="btn go" href="contact.html">احجز معاينة</a><a class="btn" href="listings.html">تصفّح العقارات</a></div></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="mark" href="index.html">رُواق</a><p>بيع وتأجير وإدارة وتقييم في جدة والرياض والخبر.</p></div>
+    <div><h2>العقارات</h2><ul>
+      <li><a href="listings.html?deal=sale">للبيع</a></li>
+      <li><a href="listings.html?deal=rent">للإيجار</a></li>
+      <li><a href="listings.html?fav=1">المفضلة</a></li>
+      <li><a href="areas.html">الأحياء</a></li></ul></div>
+    <div><h2>المكتب</h2><ul>
+      <li><a href="services.html">الخدمات</a></li>
+      <li><a href="about.html">عن رُواق</a></li>
+      <li><a href="contact.html">حجز معاينة</a></li></ul></div>
+    <p class="note">نموذج من تصميم <a href="https://minwaltech.pages.dev/">منوال تك</a>. العقارات والأسعار توضيحية.</p>
+  </div>
+</footer>
+<dialog class="finder" id="finder" aria-labelledby="finder-h"><div class="finder-top"><h2 id="finder-h">عن أي بيت تبحث؟</h2><button class="btn" type="button" data-close>إغلاق</button></div>
+  <form class="search" id="search" action="listings.html" method="get">
+    <fieldset class="field seg-f"><legend class="legend">الغرض</legend><div class="seg">
+      <label><input type="radio" name="deal" value="sale" checked><span>شراء</span></label><label><input type="radio" name="deal" value="rent"><span>إيجار</span></label></div></fieldset>
+    <div class="field"><label for="s-city">المدينة</label><select class="inp" id="s-city" name="city"></select></div>
+    <div class="field"><label for="s-type">نوع العقار</label><select class="inp" id="s-type" name="type"></select></div>
+    <div class="field"><label for="s-max">الميزانية</label><select class="inp" id="s-max" name="max"></select></div>
+    <button class="btn go" type="submit">اعرض النتائج</button>
+  </form></dialog>
+<script src="data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/home.js"></script>
+<i id="ready" hidden></i>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

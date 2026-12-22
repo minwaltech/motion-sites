@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riwaq | Homes in Jeddah, Riyadh and Khobar</title>
+<meta name="description" content="Enter the house from your screen first: a tour inside Villa Sahel, then villas, apartments and chalets for sale and rent in Jeddah, Riyadh and Khobar.">
+<meta name="theme-color" content="#1D1722">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Riwaq">
+<meta property="og:title" content="Riwaq | Homes in Jeddah, Riyadh and Khobar">
+<meta property="og:description" content="Enter the house from your screen first: a tour inside Villa Sahel, then villas, apartments and chalets for sale and rent in Jeddah, Riyadh and Khobar.">
+<meta property="og:image" content="https://minwaltech.github.io/motion-sites/riwaq/img/share.jpg">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../img/poster-hero.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="../fonts/alexandria-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="expect" href="#ready" blocking="render">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="head on-stage">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Riwaq, home page">Riwaq</a>
+    <a class="find" href="listings.html" data-find aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.2 16.2 21 21"/></svg><span>Search</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="listings.html">Homes</a>
+      <a href="areas.html">Districts</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Riwaq</a>
+      <a class="fav" href="listings.html?fav=1">Favourites<span data-favcount></span></a>
+      <a class="lang" href="../index.html" lang="ar" hreflang="ar">العربية</a>
+      <a class="btn" href="contact.html">Book a viewing</a>
+    </nav>
+  </div>
+</header>
+<div class="tourwrap"><section class="stage" id="stage" data-state="exterior" aria-label="A tour inside Villa Sahel">
+  <img class="poster" src="../img/poster-hero.webp" alt="Villa Sahel at sunset: a lit glass front with the pool stretching before it" width="1600" height="900" fetchpriority="high">
+  <canvas aria-hidden="true"></canvas>
+  <p class="vh" id="say" aria-live="polite"></p>
+  <div class="hero"><div class="wrap">
+    <div><h1>Riwaq</h1><p>See a home from the inside before you visit it. Start with Villa Sahel in Jeddah.</p></div>
+    <button class="btn go" id="enter" type="button">Enter the house</button>
+  </div></div>
+  <div class="inside">
+    <button class="spot" type="button" data-go="kitchen" data-x=".9" data-y=".36">Kitchen and dining <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    <button class="spot" type="button" data-go="majlis" data-x=".06" data-y=".42"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> Majlis</button>
+    <button class="spot" type="button" data-go="bed" data-x=".45" data-y=".12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg> Bedroom suite, upstairs</button>
+    <div class="panel wrap">
+      <div class="room"><h2><b id="rname">Living room</b><span id="rsize"></span></h2><p id="rtext"></p></div>
+      <div class="tools"><nav aria-label="Rooms of the house"><ul class="rooms"><li><button type="button" data-go="exterior">Outside</button></li><li><button type="button" data-go="living">Living room</button></li><li><button type="button" data-go="kitchen">Kitchen</button></li><li><button type="button" data-go="majlis">Majlis</button></li><li><button type="button" data-go="bed">Bedroom</button></li></ul></nav>
+      <button class="cont" id="on" type="button"><span>Continue to the homes</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></i></button></div>
+    </div>
+  </div>
+  <button class="btn skipclip" type="button">Skip</button>
+</section></div>
+<main id="main" tabindex="-1">
+<noscript><p class="wrap">This page needs JavaScript to show the homes. Turn it on in your browser settings, then reload.</p></noscript>
+<section class="say" id="say-s"><div class="screen wrap"><p id="line"><span>Walk through the house before you visit it.</span> From the door to the living room, then the kitchen and the majlis, up to a balcony over the sea. When you arrive, you will already know it.</p></div></section>
+<section class="reel" id="reel" aria-labelledby="reel-h"><div class="screen">
+  <div class="reel-head wrap"><h2 id="reel-h">Five homes, none alike</h2><a class="link" href="listings.html">All homes</a></div>
+  <div class="reel-track" id="feat"></div><div class="reel-bar" aria-hidden="true"><i></i></div></div></section>
+<section class="flag" id="flag" aria-labelledby="flag-h"><div class="screen"></div></section>
+<section class="sec ars-s" data-tone="day"><div class="wrap">
+  <div class="areas-head"><h2 data-lines>The district before the house</h2><p class="lead">You can change a house, but not its district. Read who each one suits.</p></div>
+  <ul class="ars" id="areas"></ul><p style="padding-block-start:40px"><a class="link" href="areas.html">The full district guide</a></p>
+</div></section>
+<section class="sec deck-s" data-tone="day" style="padding-block-start:0"><div class="wrap">
+  <h2 data-lines>From the first viewing to the keys</h2>
+  <ol class="deck"><li style="--i:0"><span class="n" aria-hidden="true">1</span><h3>We define what you need</h3><p>The city, the budget, the number of rooms, and what you will not give up.</p></li><li style="--i:1"><span class="n" aria-hidden="true">2</span><h3>You view the house</h3><p>At two different times if possible: by day for the light, and in the evening for the traffic and the noise.</p></li><li style="--i:2"><span class="n" aria-hidden="true">3</span><h3>We agree in writing</h3><p>The price, the deposit, the transfer date and what stays in the house, all on one page.</p></li><li style="--i:3"><span class="n" aria-hidden="true">4</span><h3>We check the deed and the building</h3><p>The deed matches the property, an engineer has inspected it, and the finance is approved if you need it.</p></li><li style="--i:4"><span class="n" aria-hidden="true">5</span><h3>Ownership is transferred</h3><p>The deed is transferred to your name and the amount is paid in the same session, and then you receive the keys.</p></li></ol>
+</div></section>
+<section class="sec"><div class="wrap"><h2 data-lines>What the office does</h2></div>
+  <ul class="svcs wrap" id="svcs"><li class="sv on"><div class="pic bare"><img src="../img/p/hittin-1.webp" srcset="../img/p/hittin-1-s.webp 800w, ../img/p/hittin-1.webp 1600w" sizes="(max-width: 899px) 100vw, 70vw" alt="" loading="lazy" width="1600" height="900"></div><button type="button" class="sv-k" aria-expanded="true" aria-controls="sv-sell"><span>Sell your home</span></button><div class="sv-b" id="sv-sell"><h3>Sell your home</h3><p>We photograph it, describe it accurately, arrange the viewings and stay with you until the transfer.</p><a class="link" href="services.html#sell">About this service</a></div></li><li class="sv"><div class="pic bare"><img src="../img/p/halfmoon-1.webp" srcset="../img/p/halfmoon-1-s.webp 800w, ../img/p/halfmoon-1.webp 1600w" sizes="(max-width: 899px) 100vw, 70vw" alt="" loading="lazy" width="1600" height="900"></div><button type="button" class="sv-k" aria-expanded="false" aria-controls="sv-rent"><span>Let your home</span></button><div class="sv-b" id="sv-rent"><h3>Let your home</h3><p>We show it to the right people, and prepare the contract and the handover report.</p><a class="link" href="services.html#rent">About this service</a></div></li><li class="sv"><div class="pic bare"><img src="../img/p/penthouse-2.webp" srcset="../img/p/penthouse-2-s.webp 800w, ../img/p/penthouse-2.webp 1600w" sizes="(max-width: 899px) 100vw, 70vw" alt="" loading="lazy" width="1600" height="900"></div><button type="button" class="sv-k" aria-expanded="false" aria-controls="sv-manage"><span>Manage your home</span></button><div class="sv-b" id="sv-manage"><h3>Manage your home</h3><p>Rent collection, maintenance and follow-up, with one clear statement a month.</p><a class="link" href="services.html#manage">About this service</a></div></li><li class="sv"><div class="pic bare"><img src="../img/p/courtyard-1.webp" srcset="../img/p/courtyard-1-s.webp 800w, ../img/p/courtyard-1.webp 1600w" sizes="(max-width: 899px) 100vw, 70vw" alt="" loading="lazy" width="1600" height="900"></div><button type="button" class="sv-k" aria-expanded="false" aria-controls="sv-value"><span>Value your home</span></button><div class="sv-b" id="sv-value"><h3>Value your home</h3><p>A price based on what has sold nearby, not just on what is being asked.</p><a class="link" href="services.html#value">About this service</a></div></li></ul>
+</section>
+<section class="close" id="close" data-over><div class="screen"><div class="close-pic pic bare" aria-hidden="true"><img src="../img/poster-hero.webp" alt="" loading="lazy" width="1600" height="900"></div><div class="close-shade"></div><p class="giant" aria-hidden="true"><span class="giant-w">Riwaq</span></p>
+  <div class="close-b"><h2>See it for yourself</h2><p class="lead">Choose the home, the day and the time. A viewing takes about half an hour, and you can bring someone whose opinion you trust.</p><div class="btns"><a class="btn go" href="contact.html">Book a viewing</a><a class="btn" href="listings.html">Browse the homes</a></div></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="mark" href="index.html">Riwaq</a><p>Sales, lettings, management and valuation in Jeddah, Riyadh and Khobar.</p></div>
+    <div><h2>Homes</h2><ul>
+      <li><a href="listings.html?deal=sale">For sale</a></li>
+      <li><a href="listings.html?deal=rent">For rent</a></li>
+      <li><a href="listings.html?fav=1">Favourites</a></li>
+      <li><a href="areas.html">Districts</a></li></ul></div>
+    <div><h2>The office</h2><ul>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About Riwaq</a></li>
+      <li><a href="contact.html">Book a viewing</a></li></ul></div>
+    <p class="note">A concept designed by <a href="https://minwaltech.pages.dev/">Minwal Tech</a>. Homes and prices are illustrative.</p>
+  </div>
+</footer>
+<dialog class="finder" id="finder" aria-labelledby="finder-h"><div class="finder-top"><h2 id="finder-h">What kind of home are you looking for?</h2><button class="btn" type="button" data-close>Close</button></div>
+  <form class="search" id="search" action="listings.html" method="get">
+    <fieldset class="field seg-f"><legend class="legend">I want to</legend><div class="seg">
+      <label><input type="radio" name="deal" value="sale" checked><span>Buy</span></label><label><input type="radio" name="deal" value="rent"><span>Rent</span></label></div></fieldset>
+    <div class="field"><label for="s-city">City</label><select class="inp" id="s-city" name="city"></select></div>
+    <div class="field"><label for="s-type">Type of home</label><select class="inp" id="s-type" name="type"></select></div>
+    <div class="field"><label for="s-max">Budget</label><select class="inp" id="s-max" name="max"></select></div>
+    <button class="btn go" type="submit">Show results</button>
+  </form></dialog>
+<script src="data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/home.js"></script>
+<i id="ready" hidden></i>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/SplitText.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

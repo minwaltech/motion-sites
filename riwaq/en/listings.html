@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homes | Riwaq</title>
+<meta name="description" content="Villas, apartments, duplexes and chalets for sale and rent in Jeddah, Riyadh and Khobar. Filter by city, price and number of bedrooms.">
+<meta name="theme-color" content="#1D1722">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Riwaq">
+<meta property="og:title" content="Homes | Riwaq">
+<meta property="og:description" content="Villas, apartments, duplexes and chalets for sale and rent in Jeddah, Riyadh and Khobar. Filter by city, price and number of bedrooms.">
+<meta property="og:image" content="https://minwaltech.github.io/motion-sites/riwaq/img/share.jpg">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/alexandria-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="expect" href="#ready" blocking="render">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Riwaq, home page">Riwaq</a>
+    <a class="find" href="listings.html" data-find aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.2 16.2 21 21"/></svg><span>Search</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="listings.html">Homes</a>
+      <a href="areas.html">Districts</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Riwaq</a>
+      <a class="fav" href="listings.html?fav=1">Favourites<span data-favcount></span></a>
+      <a class="lang" href="../listings.html" lang="ar" hreflang="ar">العربية</a>
+      <a class="btn" href="contact.html">Book a viewing</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap">
+  <div class="page-head"><h1 class="list-h"><span data-lines>Homes</span><span class="count num" id="big" aria-hidden="true"></span></h1></div>
+  <noscript><p class="wrap">This page needs JavaScript to show the homes. Turn it on in your browser settings, then reload.</p></noscript>
+  <details class="fbar" id="fbar"><summary id="fsum">Filter results</summary>
+  <form class="filters" id="filters" role="search" aria-label="Filter homes">
+    <fieldset class="field full"><legend class="legend">I want to</legend><div class="seg">
+      <label><input type="radio" name="deal" value="" checked><span style="padding-inline:8px">All</span></label><label><input type="radio" name="deal" value="sale"><span style="padding-inline:8px">Sale</span></label><label><input type="radio" name="deal" value="rent"><span style="padding-inline:8px">Rent</span></label></div></fieldset>
+    <div class="field full"><label for="f-q">Search by name, district or feature</label><input class="inp" id="f-q" name="q" type="search" autocomplete="off" placeholder="For example: Hittin, pool"></div>
+    <div class="field"><label for="f-city">City</label><select class="inp" id="f-city" name="city"></select></div>
+    <div class="field"><label for="f-type">Type of home</label><select class="inp" id="f-type" name="type"></select></div>
+    <div class="field full"><label for="f-beds">Bedrooms</label><select class="inp" id="f-beds" name="beds"></select></div>
+    <div class="field price-f"><label for="f-min">Price from</label><select class="inp" id="f-min" name="min"></select></div>
+    <div class="field price-f"><label for="f-max">Price to</label><select class="inp" id="f-max" name="max"></select></div>
+    <p class="hint full" id="pricehint">Choose sale or rent to set a price.</p>
+  </form></details>
+  <div class="result">
+    <p class="count" id="count" aria-live="polite"></p><div class="chips" id="chips"></div>
+    <button class="link" type="button" id="clear">Clear filters</button>
+    <button class="tog" type="button" id="onlyfav" aria-pressed="false">Favourites<span data-favcount></span></button>
+    <div class="sort"><label for="f-sort">Sort by</label><select class="inp" id="f-sort"><option value="">Featured first</option><option value="price-asc">Price: lowest first</option><option value="price-desc">Price: highest first</option><option value="built-desc">Size: largest first</option><option value="year-desc">Newest first</option></select></div>
+  </div>
+  <h2 class="vh">Results</h2>
+  <div class="grid" id="grid"></div><div id="none" style="padding-block-end:var(--gap)"></div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="mark" href="index.html">Riwaq</a><p>Sales, lettings, management and valuation in Jeddah, Riyadh and Khobar.</p></div>
+    <div><h2>Homes</h2><ul>
+      <li><a href="listings.html?deal=sale">For sale</a></li>
+      <li><a href="listings.html?deal=rent">For rent</a></li>
+      <li><a href="listings.html?fav=1">Favourites</a></li>
+      <li><a href="areas.html">Districts</a></li></ul></div>
+    <div><h2>The office</h2><ul>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About Riwaq</a></li>
+      <li><a href="contact.html">Book a viewing</a></li></ul></div>
+    <p class="note">A concept designed by <a href="https://minwaltech.pages.dev/">Minwal Tech</a>. Homes and prices are illustrative.</p>
+  </div>
+</footer>
+<dialog class="finder" id="finder" aria-labelledby="finder-h"><div class="finder-top"><h2 id="finder-h">What kind of home are you looking for?</h2><button class="btn" type="button" data-close>Close</button></div>
+  <form class="search" id="search" action="listings.html" method="get">
+    <fieldset class="field seg-f"><legend class="legend">I want to</legend><div class="seg">
+      <label><input type="radio" name="deal" value="sale" checked><span>Buy</span></label><label><input type="radio" name="deal" value="rent"><span>Rent</span></label></div></fieldset>
+    <div class="field"><label for="s-city">City</label><select class="inp" id="s-city" name="city"></select></div>
+    <div class="field"><label for="s-type">Type of home</label><select class="inp" id="s-type" name="type"></select></div>
+    <div class="field"><label for="s-max">Budget</label><select class="inp" id="s-max" name="max"></select></div>
+    <button class="btn go" type="submit">Show results</button>
+  </form></dialog>
+<script src="data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/listings.js"></script>
+<i id="ready" hidden></i>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/SplitText.min.js"></script>
+<script src="../vendor/Flip.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

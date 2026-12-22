@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a viewing | Riwaq</title>
+<meta name="description" content="Choose the home, the day and the time that suit you for a viewing.">
+<meta name="theme-color" content="#1D1722">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Riwaq">
+<meta property="og:title" content="Book a viewing | Riwaq">
+<meta property="og:description" content="Choose the home, the day and the time that suit you for a viewing.">
+<meta property="og:image" content="https://minwaltech.github.io/motion-sites/riwaq/img/share.jpg">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/alexandria-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="expect" href="#ready" blocking="render">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Riwaq, home page">Riwaq</a>
+    <a class="find" href="listings.html" data-find aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.2 16.2 21 21"/></svg><span>Search</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="listings.html">Homes</a>
+      <a href="areas.html">Districts</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Riwaq</a>
+      <a class="fav" href="listings.html?fav=1">Favourites<span data-favcount></span></a>
+      <a class="lang" href="../contact.html" lang="ar" hreflang="ar">العربية</a>
+      <a class="btn" href="contact.html">Book a viewing</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap"><div class="page-head"><h1 data-lines>Book a viewing</h1><p class="lead">We need your name, your number and a time that suits you. We will arrange the rest with you.</p></div><noscript><p class="wrap">This page needs JavaScript to show the homes. Turn it on in your browser settings, then reload.</p></noscript>
+<div class="booking"><div>
+<form id="book" novalidate>
+  <div class="field"><label for="name">Name</label><input class="inp" id="name" name="name" autocomplete="name" aria-describedby="name-e"><p class="err" id="name-e"></p></div>
+  <div class="field"><label for="phone">Mobile number</label><input class="inp" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx" aria-describedby="phone-e"><p class="err" id="phone-e"></p></div>
+  <div class="field full"><label for="property">Home</label><select class="inp" id="property" name="property"></select></div>
+  <div class="field"><label for="date">Viewing day</label><input class="inp" id="date" name="date" type="date" aria-describedby="date-e"><p class="err" id="date-e"></p></div>
+  <fieldset class="field" id="slot-f" aria-describedby="slot-e"><legend class="legend">Time</legend><div class="seg"><label><input type="radio" name="slot" value="Morning (10 to 12)"><span style="padding-inline:6px">Morning</span></label><label><input type="radio" name="slot" value="Afternoon (4 to 6)"><span style="padding-inline:6px">Afternoon</span></label><label><input type="radio" name="slot" value="Evening (7 to 9)"><span style="padding-inline:6px">Evening</span></label></div><p class="hint">Morning 10 to 12, afternoon 4 to 6, evening 7 to 9.</p><p class="err" id="slot-e"></p></fieldset>
+  <div class="field full"><label for="notes">Notes (optional)</label><textarea class="inp" id="notes" name="notes" maxlength="500" placeholder="For example: an engineer will come with me"></textarea></div>
+  <div class="full"><button class="btn go" type="submit">Send viewing request</button></div>
+</form>
+<section class="done" id="done" hidden aria-labelledby="done-h"><h2 id="done-h" tabindex="-1">Your request is ready, and was not sent</h2>
+  <p>This is a concept website, so your request reached no one and we stored none of your details. On a working site, this message would arrive on the office’s WhatsApp exactly as it is:</p>
+  <pre class="msg" id="msg"></pre>
+  <div class="btns"><button class="btn go" type="button" id="copy">Copy the message</button><button class="btn" type="button" id="edit">Edit the request</button></div><p id="copied" role="status"></p></section></div><aside class="side" aria-label="Message preview"><p class="hint">This is how your message would reach the office</p><div class="msg" id="live"></div><div id="side"></div></aside></div></div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="mark" href="index.html">Riwaq</a><p>Sales, lettings, management and valuation in Jeddah, Riyadh and Khobar.</p></div>
+    <div><h2>Homes</h2><ul>
+      <li><a href="listings.html?deal=sale">For sale</a></li>
+      <li><a href="listings.html?deal=rent">For rent</a></li>
+      <li><a href="listings.html?fav=1">Favourites</a></li>
+      <li><a href="areas.html">Districts</a></li></ul></div>
+    <div><h2>The office</h2><ul>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About Riwaq</a></li>
+      <li><a href="contact.html">Book a viewing</a></li></ul></div>
+    <p class="note">A concept designed by <a href="https://minwaltech.pages.dev/">Minwal Tech</a>. Homes and prices are illustrative.</p>
+  </div>
+</footer>
+<dialog class="finder" id="finder" aria-labelledby="finder-h"><div class="finder-top"><h2 id="finder-h">What kind of home are you looking for?</h2><button class="btn" type="button" data-close>Close</button></div>
+  <form class="search" id="search" action="listings.html" method="get">
+    <fieldset class="field seg-f"><legend class="legend">I want to</legend><div class="seg">
+      <label><input type="radio" name="deal" value="sale" checked><span>Buy</span></label><label><input type="radio" name="deal" value="rent"><span>Rent</span></label></div></fieldset>
+    <div class="field"><label for="s-city">City</label><select class="inp" id="s-city" name="city"></select></div>
+    <div class="field"><label for="s-type">Type of home</label><select class="inp" id="s-type" name="type"></select></div>
+    <div class="field"><label for="s-max">Budget</label><select class="inp" id="s-max" name="max"></select></div>
+    <button class="btn go" type="submit">Show results</button>
+  </form></dialog>
+<script src="data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/contact.js"></script>
+<i id="ready" hidden></i>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/SplitText.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

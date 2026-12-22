@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property details | Riwaq</title>
+<meta name="description" content="Photos, measurements and the plan of the home, an estimated finance calculator, and viewing bookings.">
+<meta name="theme-color" content="#1D1722">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Riwaq">
+<meta property="og:title" content="Property details | Riwaq">
+<meta property="og:description" content="Photos, measurements and the plan of the home, an estimated finance calculator, and viewing bookings.">
+<meta property="og:image" content="https://minwaltech.github.io/motion-sites/riwaq/img/share.jpg">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/alexandria-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="expect" href="#ready" blocking="render">
+</head>
+<body class="p-prop">
+<a class="skip" href="#main">Skip to content</a>
+<header class="head over">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Riwaq, home page">Riwaq</a>
+    <a class="find" href="listings.html" data-find aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.2 16.2 21 21"/></svg><span>Search</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="listings.html">Homes</a>
+      <a href="areas.html">Districts</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Riwaq</a>
+      <a class="fav" href="listings.html?fav=1">Favourites<span data-favcount></span></a>
+      <a class="lang" href="../property.html" lang="ar" hreflang="ar">العربية</a>
+      <a class="btn" href="contact.html">Book a viewing</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<noscript><p class="wrap">This page needs JavaScript to show the homes. Turn it on in your browser settings, then reload.</p></noscript><div id="prop"></div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="mark" href="index.html">Riwaq</a><p>Sales, lettings, management and valuation in Jeddah, Riyadh and Khobar.</p></div>
+    <div><h2>Homes</h2><ul>
+      <li><a href="listings.html?deal=sale">For sale</a></li>
+      <li><a href="listings.html?deal=rent">For rent</a></li>
+      <li><a href="listings.html?fav=1">Favourites</a></li>
+      <li><a href="areas.html">Districts</a></li></ul></div>
+    <div><h2>The office</h2><ul>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About Riwaq</a></li>
+      <li><a href="contact.html">Book a viewing</a></li></ul></div>
+    <p class="note">A concept designed by <a href="https://minwaltech.pages.dev/">Minwal Tech</a>. Homes and prices are illustrative.</p>
+  </div>
+</footer>
+<dialog class="finder" id="finder" aria-labelledby="finder-h"><div class="finder-top"><h2 id="finder-h">What kind of home are you looking for?</h2><button class="btn" type="button" data-close>Close</button></div>
+  <form class="search" id="search" action="listings.html" method="get">
+    <fieldset class="field seg-f"><legend class="legend">I want to</legend><div class="seg">
+      <label><input type="radio" name="deal" value="sale" checked><span>Buy</span></label><label><input type="radio" name="deal" value="rent"><span>Rent</span></label></div></fieldset>
+    <div class="field"><label for="s-city">City</label><select class="inp" id="s-city" name="city"></select></div>
+    <div class="field"><label for="s-type">Type of home</label><select class="inp" id="s-type" name="type"></select></div>
+    <div class="field"><label for="s-max">Budget</label><select class="inp" id="s-max" name="max"></select></div>
+    <button class="btn go" type="submit">Show results</button>
+  </form></dialog>
+<script src="data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/property.js"></script>
+<i id="ready" hidden></i>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/SplitText.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>
